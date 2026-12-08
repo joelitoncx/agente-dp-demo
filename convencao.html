@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente DP</title>
+<style>
+:root{
+  --papel:#F6F8F7; --faixa:#E6F0EA; --linha:#C9D6CE; --tinta:#1D2B24;
+  --suave:#5B6B63; --azul:#24479A; --azul-claro:#E8EDF8; --carimbo:#B3261E;
+  --carimbo-claro:#FBE9E7; --ambar:#9A6200; --ambar-claro:#FFF4DC; --ok:#2E6B3F; --ok-claro:#E5F2E8;
+  --fonte:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);
+  line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--azul)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:54px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.15rem;color:var(--tinta);text-decoration:none;font-stretch:condensed;letter-spacing:.01em}
+.marca span{color:var(--azul)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{text-decoration:none;color:var(--suave);padding:15px 10px 13px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--tinta)}
+.nav a.atual{color:var(--tinta);border-bottom-color:var(--azul)}
+.usuario-topo{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:.9rem}
+.usuario-topo form{margin:0}
+.usuario-topo button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--suave);border:1px solid var(--linha)}
+
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.75rem;font-weight:600;font-stretch:condensed;margin:0 0 6px;line-height:1.2}
+h2{font-size:1.2rem;font-weight:600;margin:32px 0 10px}
+h3{font-size:1rem;font-weight:600;margin:20px 0 6px}
+p{max-width:75ch}
+small,.fraco{color:var(--suave)}
+
+label{display:block;margin-top:12px;max-width:520px;font-size:.92rem;color:var(--suave)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tinta);
+  background:#fff;border:1px solid var(--linha);border-radius:3px}
+input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0}
+input[type=file]{padding:6px}
+button,.botao{display:inline-block;margin-top:16px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:var(--azul);border:1px solid var(--azul);border-radius:3px;text-decoration:none}
+button:hover,.botao:hover{background:#1B3778}
+.botao.leve,button.leve{background:#fff;color:var(--azul)}
+.botao.leve:hover,button.leve:hover{background:var(--azul-claro)}
+
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--linha)}
+th{font-weight:600;text-align:left;font-size:.88rem;color:var(--suave);background:#fff;border-bottom:2px solid var(--linha)}
+th,td{padding:7px 10px;vertical-align:top}
+table tr:nth-child(odd)>td{background:var(--faixa)}
+table tr:first-child>td{background:#fff}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabela-rolagem{overflow-x:auto}
+
+.erro{background:var(--carimbo-claro);border-left:4px solid var(--carimbo);padding:10px 14px;color:#6E1610}
+.aviso{background:var(--ambar-claro);border-left:4px solid var(--ambar);padding:10px 14px}
+.certo{background:var(--ok-claro);border-left:4px solid var(--ok);padding:10px 14px}
+.selo{display:inline-block;padding:1px 8px;border-radius:2px;font-size:.82rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.selo.alta{color:var(--carimbo)} .selo.media{color:var(--ambar)} .selo.baixa{color:var(--suave)}
+.selo.ok{color:var(--ok)} .selo.dif{color:var(--carimbo)} .selo.nada{color:var(--suave)}
+.migalha{font-size:.9rem;margin:0 0 8px}
+.linha-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.linha-form label{margin-top:0;min-width:160px;flex:0 1 auto}
+.linha-form button{margin-top:0}
+.recibo{background:#fff;border:1px solid var(--tinta)}
+.recibo header{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--tinta)}
+.recibo header b{font-size:1.05rem}
+.recibo table{border:0}
+.recibo th{border-bottom:1px solid var(--tinta)}
+.recibo tfoot td{border-top:1px solid var(--tinta);font-weight:600;background:#fff!important}
+.bases{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--tinta);font-size:.85rem}
+.bases div{padding:8px 10px;border-right:1px solid var(--linha)}
+.bases div:last-child{border-right:0}
+.bases b{display:block;font-size:.98rem}
+.liq{display:flex;justify-content:space-between;padding:10px 14px;border-top:2px solid var(--tinta);font-size:1.1rem}
+.assinatura{display:flex;justify-content:space-between;gap:20px;padding:28px 14px 14px;border-top:1px solid var(--linha);font-size:.9rem;flex-wrap:wrap}
+details.bloco{background:#fff;border:1px solid var(--linha);padding:10px 16px;margin-top:14px}
+details.bloco summary{font-weight:600;cursor:pointer}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 18px}
+.campos label{max-width:none}
+@media (max-width:700px){.bases{grid-template-columns:1fr 1fr}}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.grade2{grid-template-columns:1fr}.nav a{padding:10px 8px}}
+@media print{.topo,.nao-imprimir,form,details,.migalha{display:none!important}body{background:#fff}main{padding:0;max-width:none}.recibo{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="demo-faixa">Demonstração com dados fictícios. Navegue à vontade:
+nada é gravado e os botões de salvar estão desativados.</div>
+<style>.demo-faixa{background:#24479A;color:#fff;text-align:center;padding:8px 12px;
+font:14px "Segoe UI",system-ui,sans-serif}a.indisponivel{cursor:not-allowed;opacity:.6}</style>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  e.preventDefault();
+  if ((f.getAttribute('action') || '').indexOf('login') >= 0) { location.href = 'index.html'; return; }
+  alert('Demonstração: aqui o sistema gravaria ou calcularia. Nada é salvo nesta versão.');
+}, true);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.indisponivel');
+  if (a) { e.preventDefault(); alert('Esta tela não faz parte da demonstração.'); }
+});
+</script>
+
+<header class="topo"><div class="topo-in">
+  <a class="marca" href="index.html">Agente <span>DP</span></a>
+  
+  <nav class="nav" aria-label="Principal">
+    <a href="index.html" class="">Início</a>
+    <a href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html" class="">Agente de ponto</a>
+    <a href="apuracao.html" class="">Ponto</a>
+    <a href="folha__empresa_1_competencia_2026_11.html" class="">Folha</a>
+    <a href="funcionarios.html" class="">Funcionários</a>
+    <a href="empresas.html" class="atual">Cadastros</a>
+  </nav>
+  <div class="usuario-topo">
+    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <a href="usuarios.html" style="color:inherit">Usuários</a>
+    
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    
+  </div>
+</div></header>
+
+<main>
+
+<h1>Convenção coletiva e regras</h1>
+<p>Regras usadas na auditoria, com a fonte de cada uma. São parâmetros validados pelo profissional de DP, não parecer jurídico.
+Nada é apagado: uma nova versão ou uma revogação grava outra linha, e a anterior fica no histórico.</p>
+<p style="color:#8a5a00"><strong>Vigência:</strong> a CCT 2024/2026 terminou em 31/10/2026.
+Por decisão do usuário, as regras continuam aplicadas depois dessa data, com aviso na apuração.
+A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confirmou isso na ADPF 323. Confirmar com o contador e verificar se há nova convenção.</p>
+
+
+
+<h2>CCT: Convenção Coletiva 2024/2026 - Comércio de Gêneros Alimentícios (MS)</h2>
+<table>
+  <tbody><tr><th>Vigência</th><td>01/11/2024 a 31/10/2026</td></tr>
+  <tr><th>Registro MTE</th><td>MS000000/2025</td></tr>
+  <tr><th>Arquivo</th><td>CONVENCAO.pdf</td></tr>
+  <tr><th>SHA-256</th><td><small>1ecdea6545a251a2238a81ba6495c6690d2c6a263fc84767097ec85897997149</small></td></tr>
+</tbody></table>
+
+<h3>Regras</h3>
+
+<table border="1" cellpadding="4" style="border-collapse:collapse">
+  <tbody><tr><th>Código</th><th>Regra</th><th>Fonte</th><th>Vigência</th><th>Situação</th><th>Motivo</th><th></th></tr>
+  
+  <tr>
+    <td>R5</td>
+    <td>Hora extra a 60% até 2 horas por dia; acima, 80% só em caso fortuito ou força maior.</td>
+    <td>CCT cl. 9ª</td>
+    <td>01/11/2024</td>
+    <td>APROVADA</td>
+    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td>
+      <form method="post" action="/convencao/regra/1/revogar">
+        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
+        <button type="submit">Revogar</button>
+      </form></td>
+  </tr>
+  
+  <tr>
+    <td>R13</td>
+    <td>Domingo trabalhado com folga compensatória em até 15 dias; sem folga, 100%.</td>
+    <td>CCT cl. 34ª</td>
+    <td>01/11/2024</td>
+    <td>APROVADA</td>
+    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td>
+      <form method="post" action="/convencao/regra/2/revogar">
+        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
+        <button type="submit">Revogar</button>
+      </form></td>
+  </tr>
+  
+  <tr>
+    <td>R15</td>
+    <td>Margem de alerta de 10 minutos nos limites de horário de domingos e feriados.</td>
+    <td>Critério de auditoria</td>
+    <td>01/11/2024</td>
+    <td>APROVADA</td>
+    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td>
+      <form method="post" action="/convencao/regra/3/revogar">
+        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
+        <button type="submit">Revogar</button>
+      </form></td>
+  </tr>
+  
+  <tr>
+    <td>R16</td>
+    <td>Feriados em que a CCT proíbe o trabalho.<br><small>Feriados: CONFRATERNIZACAO_UNIVERSAL, SEXTA_FEIRA_DA_PAIXAO, DIA_DO_TRABALHO, NATAL</small></td>
+    <td>CCT cl. 35ª, b</td>
+    <td>01/11/2024</td>
+    <td>APROVADA</td>
+    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td>
+      <form method="post" action="/convencao/regra/4/revogar">
+        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
+        <button type="submit">Revogar</button>
+      </form></td>
+  </tr>
+  
+</tbody></table>
+
+
+
+<h3>Feriados em que o trabalho é proibido (R16)</h3>
+<form method="post" action="/convencao/documento/1/proibidos">
+  <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+  
+    <label><input type="checkbox" name="feriados" value="ANIVERSARIO_DE_COXIM"> Aniversário de Coxim</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="CONFRATERNIZACAO_UNIVERSAL" checked=""> Confraternização Universal</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="CRIACAO_DO_ESTADO_DE_MATO_GROS"> Criação do Estado de Mato Grosso do Sul</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="DIA_DO_TRABALHO" checked=""> Dia do Trabalho</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="DIA_NACIONAL_DE_ZUMBI_E_DA_CON"> Dia Nacional de Zumbi e da Consciência Negra</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="FINADOS"> Finados</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="INDEPENDENCIA_DO_BRASIL"> Independência do Brasil</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="NATAL" checked=""> Natal</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="NOSSA_SENHORA_APARECIDA"> Nossa Senhora Aparecida</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="PROCLAMACAO_DA_REPUBLICA"> Proclamação da República</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="SEXTA_FEIRA_DA_PAIXAO" checked=""> Sexta-feira da Paixão</label><br>
+  
+    <label><input type="checkbox" name="feriados" value="TIRADENTES"> Tiradentes</label><br>
+  
+  <label>Fonte <input name="fonte" value="CCT 2024/2026, cláusula 35ª" required="" maxlength="200"></label>
+  <label>Motivo <input name="motivo" required="" minlength="5" maxlength="500" placeholder="ex.: Conferido no PDF da CCT"></label>
+  <button type="submit">Gravar lista</button>
+</form>
+<p><small>Já vêm marcados os feriados citados na cl. 35ª: Ano Novo, Paixão, Dia do Trabalho e Natal. Confira no PDF antes de gravar.</small></p>
+
+<h3>Nova regra ou nova versão</h3>
+<form method="post" action="/convencao/documento/1/regra">
+  <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+  <label>Código (ex.: R5) <input name="codigo" required="" maxlength="5"></label>
+  <label>Descrição <input name="descricao" required="" minlength="5" maxlength="500" size="60"></label>
+  <label>Fonte (ex.: CCT cl. 9ª; CLT art. 59) <input name="fonte" required="" maxlength="200"></label>
+  <label>Página do PDF <input type="number" name="pagina" min="1" max="2000"></label>
+  <label>Trecho (opcional) <textarea name="trecho" maxlength="2000" rows="3" cols="60"></textarea></label>
+  <label>Início da vigência <input type="date" name="vigencia_inicio" value="2024-11-01" required=""></label>
+  <label>Fim da vigência (opcional) <input type="date" name="vigencia_fim"></label>
+  <label>Motivo <input name="motivo" required="" minlength="5" maxlength="500"></label>
+  <button type="submit">Gravar regra</button>
+</form>
+<p><small>Se o código já existir, a regra é gravada como nova versão e a anterior fica no histórico.</small></p>
+
+
+
+<h2>Arquivos na pasta</h2>
+<p><small>/home/claude/proj/normas/convencoes</small></p>
+<p>Nenhum PDF na pasta.</p>
+
+
+
+</main>
+
+</body></html>

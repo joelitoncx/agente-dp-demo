@@ -1,0 +1,936 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de ponto</title>
+<style>
+:root{
+  --papel:#F6F8F7; --faixa:#E6F0EA; --linha:#C9D6CE; --tinta:#1D2B24;
+  --suave:#5B6B63; --azul:#24479A; --azul-claro:#E8EDF8; --carimbo:#B3261E;
+  --carimbo-claro:#FBE9E7; --ambar:#9A6200; --ambar-claro:#FFF4DC; --ok:#2E6B3F; --ok-claro:#E5F2E8;
+  --fonte:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);
+  line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--azul)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:54px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.15rem;color:var(--tinta);text-decoration:none;font-stretch:condensed;letter-spacing:.01em}
+.marca span{color:var(--azul)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{text-decoration:none;color:var(--suave);padding:15px 10px 13px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--tinta)}
+.nav a.atual{color:var(--tinta);border-bottom-color:var(--azul)}
+.usuario-topo{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:.9rem}
+.usuario-topo form{margin:0}
+.usuario-topo button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--suave);border:1px solid var(--linha)}
+
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.75rem;font-weight:600;font-stretch:condensed;margin:0 0 6px;line-height:1.2}
+h2{font-size:1.2rem;font-weight:600;margin:32px 0 10px}
+h3{font-size:1rem;font-weight:600;margin:20px 0 6px}
+p{max-width:75ch}
+small,.fraco{color:var(--suave)}
+
+label{display:block;margin-top:12px;max-width:520px;font-size:.92rem;color:var(--suave)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tinta);
+  background:#fff;border:1px solid var(--linha);border-radius:3px}
+input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0}
+input[type=file]{padding:6px}
+button,.botao{display:inline-block;margin-top:16px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:var(--azul);border:1px solid var(--azul);border-radius:3px;text-decoration:none}
+button:hover,.botao:hover{background:#1B3778}
+.botao.leve,button.leve{background:#fff;color:var(--azul)}
+.botao.leve:hover,button.leve:hover{background:var(--azul-claro)}
+
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--linha)}
+th{font-weight:600;text-align:left;font-size:.88rem;color:var(--suave);background:#fff;border-bottom:2px solid var(--linha)}
+th,td{padding:7px 10px;vertical-align:top}
+table tr:nth-child(odd)>td{background:var(--faixa)}
+table tr:first-child>td{background:#fff}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabela-rolagem{overflow-x:auto}
+
+.erro{background:var(--carimbo-claro);border-left:4px solid var(--carimbo);padding:10px 14px;color:#6E1610}
+.aviso{background:var(--ambar-claro);border-left:4px solid var(--ambar);padding:10px 14px}
+.certo{background:var(--ok-claro);border-left:4px solid var(--ok);padding:10px 14px}
+.selo{display:inline-block;padding:1px 8px;border-radius:2px;font-size:.82rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.selo.alta{color:var(--carimbo)} .selo.media{color:var(--ambar)} .selo.baixa{color:var(--suave)}
+.selo.ok{color:var(--ok)} .selo.dif{color:var(--carimbo)} .selo.nada{color:var(--suave)}
+.migalha{font-size:.9rem;margin:0 0 8px}
+.linha-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.linha-form label{margin-top:0;min-width:160px;flex:0 1 auto}
+.linha-form button{margin-top:0}
+.recibo{background:#fff;border:1px solid var(--tinta)}
+.recibo header{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--tinta)}
+.recibo header b{font-size:1.05rem}
+.recibo table{border:0}
+.recibo th{border-bottom:1px solid var(--tinta)}
+.recibo tfoot td{border-top:1px solid var(--tinta);font-weight:600;background:#fff!important}
+.bases{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--tinta);font-size:.85rem}
+.bases div{padding:8px 10px;border-right:1px solid var(--linha)}
+.bases div:last-child{border-right:0}
+.bases b{display:block;font-size:.98rem}
+.liq{display:flex;justify-content:space-between;padding:10px 14px;border-top:2px solid var(--tinta);font-size:1.1rem}
+.assinatura{display:flex;justify-content:space-between;gap:20px;padding:28px 14px 14px;border-top:1px solid var(--linha);font-size:.9rem;flex-wrap:wrap}
+details.bloco{background:#fff;border:1px solid var(--linha);padding:10px 16px;margin-top:14px}
+details.bloco summary{font-weight:600;cursor:pointer}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 18px}
+.campos label{max-width:none}
+@media (max-width:700px){.bases{grid-template-columns:1fr 1fr}}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.grade2{grid-template-columns:1fr}.nav a{padding:10px 8px}}
+@media print{.topo,.nao-imprimir,form,details,.migalha{display:none!important}body{background:#fff}main{padding:0;max-width:none}.recibo{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="demo-faixa">Demonstração com dados fictícios. Navegue à vontade:
+nada é gravado e os botões de salvar estão desativados.</div>
+<style>.demo-faixa{background:#24479A;color:#fff;text-align:center;padding:8px 12px;
+font:14px "Segoe UI",system-ui,sans-serif}a.indisponivel{cursor:not-allowed;opacity:.6}</style>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  e.preventDefault();
+  if ((f.getAttribute('action') || '').indexOf('login') >= 0) { location.href = 'index.html'; return; }
+  alert('Demonstração: aqui o sistema gravaria ou calcularia. Nada é salvo nesta versão.');
+}, true);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.indisponivel');
+  if (a) { e.preventDefault(); alert('Esta tela não faz parte da demonstração.'); }
+});
+</script>
+
+<header class="topo"><div class="topo-in">
+  <a class="marca" href="index.html">Agente <span>DP</span></a>
+  
+  <nav class="nav" aria-label="Principal">
+    <a href="index.html" class="">Início</a>
+    <a href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html" class="atual">Agente de ponto</a>
+    <a href="apuracao.html" class="">Ponto</a>
+    <a href="folha__empresa_1_competencia_2026_11.html" class="">Folha</a>
+    <a href="funcionarios.html" class="">Funcionários</a>
+    <a href="empresas.html" class="">Cadastros</a>
+  </nav>
+  <div class="usuario-topo">
+    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <a href="usuarios.html" style="color:inherit">Usuários</a>
+    
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    
+  </div>
+</div></header>
+
+<main>
+
+<style>
+.cabeca{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.contas{display:flex;gap:0;border:1px solid var(--linha);background:#fff;margin:18px 0}
+.contas a{flex:1;padding:12px 16px;text-decoration:none;color:var(--tinta);border-right:1px solid var(--linha)}
+.contas a:last-child{border-right:0}
+.contas a.ativo{box-shadow:inset 0 -3px 0 var(--azul)}
+.contas b{display:block;font-size:1.7rem;font-weight:600;line-height:1.1}
+.contas .alta b{color:var(--carimbo)} .contas .media b{color:var(--ambar)}
+.contas span{color:var(--suave);font-size:.9rem}
+td.quando{white-space:nowrap}
+td.quem small{display:block}
+details summary{cursor:pointer;color:var(--azul);font-weight:600}
+details form{margin-top:6px;min-width:220px}
+details label{margin-top:6px}
+details button{margin-top:8px;padding:6px 12px}
+.tratado{font-size:.88rem;color:var(--suave)}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}
+@media (max-width:820px){.lado{grid-template-columns:1fr}}
+</style>
+
+<div class="cabeca">
+  <div>
+    <h1>Agente de ponto</h1>
+    <p class="fraco">Ocorrências do ponto de cada dia, a partir dos AEJ da pasta <code>/tmp/demo_aej</code>.
+      Tudo aqui é sinalização para conferir; nada é descontado sozinho.</p>
+  </div>
+  
+  <form method="post" action="/agente/rodar">
+    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <button type="submit">Buscar AEJ agora</button>
+  </form>
+  
+</div>
+
+
+
+
+<nav class="contas" aria-label="Alertas em aberto por gravidade">
+  
+  <a class="alta " href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html">
+    <b>8</b><span>Grave em aberto</span></a>
+  
+  <a class="media " href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html">
+    <b>5</b><span>Atenção em aberto</span></a>
+  
+  <a class="baixa " href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html">
+    <b>12</b><span>Informativo em aberto</span></a>
+  
+</nav>
+
+<form method="get" action="/agente" class="linha-form">
+  <label>Empresa
+    <select name="empresa"><option value="">Todas</option>
+      <option value="1">Supermercado Bom Preço Ltda</option>
+    </select></label>
+  <label>Gravidade
+    <select name="gravidade"><option value="">Todas</option>
+      <option value="ALTA">Grave</option><option value="MEDIA">Atenção</option><option value="BAIXA">Informativo</option>
+    </select></label>
+  <label>Situação
+    <select name="situacao">
+      <option value="abertos">Em aberto</option>
+      <option value="tratados">Tratados</option>
+      <option value="todos" selected="">Todos</option>
+    </select></label>
+  <label>De <input type="date" name="de" value="2026-11-01"></label>
+  <label>Até <input type="date" name="ate" value="2026-12-08"></label>
+  <button type="submit" class="leve">Filtrar</button>
+</form>
+
+<h2>26 ocorrência(s)</h2>
+
+<div class="tabela-rolagem">
+<table>
+  <tbody><tr><th>Dia</th><th>Funcionário</th><th>Ocorrência</th><th>Detalhe</th><th>Tratativa</th></tr>
+  
+  <tr>
+    <td class="quando">03/12 qui</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/23/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">02/12 qua</td>
+    <td class="quem">Juliana Prado Ribeiro<small>Matr. 102</small></td>
+    <td><span class="selo media">Atraso</span></td>
+    <td>Entrada às 07:25, previsto 07:00 (25 min de atraso).<br><a href="documentos_novo__vinculo_2_modelo_ADVERTENCIA.html">Gerar advertência</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/24/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">01/12 ter</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/22/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">27/11 sex</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo alta">Jornada acima de 10h</span></td>
+    <td>Jornada de 12h00 no dia (máximo 10h com extras, CLT art. 59).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/9/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">27/11 sex</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo alta">Extra acima de 2h</span></td>
+    <td>Mais de 2h extras no dia: 80% só em caso fortuito ou força maior (CCT cl. 9a). Verificar justificativa e o limite do art. 59 da CLT.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/10/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">27/11 sex</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo media">Semana acima de 44h</span></td>
+    <td>47h12 na semana de 23/11 (limite constitucional de 44h).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/11/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">26/11 qui</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/8/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">25/11 qua</td>
+    <td class="quem">Juliana Prado Ribeiro<small>Matr. 102</small></td>
+    <td><span class="selo media">Possível falta</span></td>
+    <td>Sem marcação numa quarta, dia em que costuma trabalhar. Conferir se é falta, atestado, férias ou folga.<br><a href="afastamentos_2.html">Lançar falta ou atestado</a></td>
+    <td>
+      
+        <div class="tratado"><strong>Justificado</strong> em 08/12: Atestado médico de 1 dia apresentado</div>
+      
+      
+      <details>
+        <summary>Reabrir</summary>
+        <form method="post" action="/agente/alerta/14/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              <option value="REABERTO">Reaberto</option>
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">24/11 ter</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/7/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">22/11 dom</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo alta">Intervalo</span></td>
+    <td>Mais de 6h trabalhadas com intervalo de 0 min (mínimo 1h, CLT art. 71).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/21/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">20/11 sex</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo alta">Intervalo</span></td>
+    <td>Mais de 6h trabalhadas com intervalo de 0 min (mínimo 1h, CLT art. 71).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/20/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">20/11 sex</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo baixa">Trabalho em feriado</span></td>
+    <td>Dia Nacional de Zumbi e da Consciência Negra: horas trabalhadas com 100% (CCT cl. 35a, b).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/19/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">19/11 qui</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/6/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">18/11 qua</td>
+    <td class="quem">Antônio Carlos Ferreira<small>Matr. 104</small></td>
+    <td><span class="selo alta">Intervalo</span></td>
+    <td>Mais de 6h trabalhadas com intervalo de 30 min (mínimo 1h, CLT art. 71).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/17/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">18/11 qua</td>
+    <td class="quem">Antônio Carlos Ferreira<small>Matr. 104</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>0h30 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/16/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">17/11 ter</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/5/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">16/11 seg</td>
+    <td class="quem">Juliana Prado Ribeiro<small>Matr. 102</small></td>
+    <td><span class="selo media">Atraso</span></td>
+    <td>Entrada às 07:25, previsto 07:00 (25 min de atraso).<br><a href="documentos_novo__vinculo_2_modelo_ADVERTENCIA.html">Gerar advertência</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/13/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">12/11 qui</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/4/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">11/11 qua</td>
+    <td class="quem">Rafael Souza Lima<small>Matr. 103</small></td>
+    <td><span class="selo media">Possível falta</span></td>
+    <td>Sem marcação numa quarta, dia em que costuma trabalhar. Conferir se é falta, atestado, férias ou folga.<br><a href="afastamentos_3.html">Lançar falta ou atestado</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/15/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">10/11 ter</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/3/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">09/11 seg</td>
+    <td class="quem">Juliana Prado Ribeiro<small>Matr. 102</small></td>
+    <td><span class="selo media">Atraso</span></td>
+    <td>Entrada às 07:25, previsto 07:00 (25 min de atraso).<br><a href="documentos_novo__vinculo_2_modelo_ADVERTENCIA.html">Gerar advertência</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/12/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">08/11 dom</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo alta">Intervalo</span></td>
+    <td>Mais de 6h trabalhadas com intervalo de 0 min (mínimo 1h, CLT art. 71).</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/18/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">06/11 sex</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo alta">Férias acumuladas</span></td>
+    <td>3 períodos de férias acumulados sem gozo.<br><a href="ferias_5.html">Programar férias</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/40/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">06/11 sex</td>
+    <td class="quem">Patrícia Gomes Alves<small>Matr. 105</small></td>
+    <td><span class="selo alta">Férias em dobro</span></td>
+    <td>Férias do período 07/11/2024 a 06/11/2025 (30 dias) não concedidas até 06/11/2026: devidas em dobro (CLT art. 137).<br><a href="ferias_5.html">Programar férias</a></td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/39/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">05/11 qui</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/2/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td class="quando">03/11 ter</td>
+    <td class="quem">Carlos Henrique Moreira<small>Matr. 101</small></td>
+    <td><span class="selo baixa">Hora extra</span></td>
+    <td>1h00 além da jornada prevista.</td>
+    <td>
+      
+      
+      <details>
+        <summary>Tratar</summary>
+        <form method="post" action="/agente/alerta/1/tratar">
+          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="volta" value="/agente?situacao=todos&amp;de=2026-11-01&amp;ate=2026-12-08">
+          <label>Situação
+            <select name="situacao" required="">
+              
+              <option value="JUSTIFICADO">Justificado (atestado, folga, férias...)</option>
+              <option value="RESOLVIDO">Resolvido</option>
+            </select></label>
+          <label>Observação <input name="observacao" maxlength="1000" required="" minlength="3"></label>
+          <button type="submit">Salvar</button>
+        </form>
+      </details>
+      
+    </td>
+  </tr>
+  
+</tbody></table>
+</div>
+
+
+<div class="lado">
+  <section>
+    <h2>Últimas rodadas do agente</h2>
+    
+    <table>
+      <tbody><tr><th>Quando</th><th class="n">Importados</th><th class="n">Alertas novos</th></tr>
+      
+      <tr><td>08/12 08:21<br><small>2 arquivo(s) na pasta; 2 importado(s); 41 alerta(s) novo(s).</small></td>
+          <td class="n">2</td><td class="n">41</td></tr>
+      
+    </tbody></table>
+    
+  </section>
+  <section>
+    <h2>Arquivos com problema</h2>
+    <p>Nenhum arquivo recusado nos últimos 15 dias.</p>
+  </section>
+</div>
+
+</main>
+
+</body></html>

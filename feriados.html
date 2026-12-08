@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente DP</title>
+<style>
+:root{
+  --papel:#F6F8F7; --faixa:#E6F0EA; --linha:#C9D6CE; --tinta:#1D2B24;
+  --suave:#5B6B63; --azul:#24479A; --azul-claro:#E8EDF8; --carimbo:#B3261E;
+  --carimbo-claro:#FBE9E7; --ambar:#9A6200; --ambar-claro:#FFF4DC; --ok:#2E6B3F; --ok-claro:#E5F2E8;
+  --fonte:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);
+  line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--azul)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:54px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.15rem;color:var(--tinta);text-decoration:none;font-stretch:condensed;letter-spacing:.01em}
+.marca span{color:var(--azul)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{text-decoration:none;color:var(--suave);padding:15px 10px 13px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--tinta)}
+.nav a.atual{color:var(--tinta);border-bottom-color:var(--azul)}
+.usuario-topo{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:.9rem}
+.usuario-topo form{margin:0}
+.usuario-topo button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--suave);border:1px solid var(--linha)}
+
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.75rem;font-weight:600;font-stretch:condensed;margin:0 0 6px;line-height:1.2}
+h2{font-size:1.2rem;font-weight:600;margin:32px 0 10px}
+h3{font-size:1rem;font-weight:600;margin:20px 0 6px}
+p{max-width:75ch}
+small,.fraco{color:var(--suave)}
+
+label{display:block;margin-top:12px;max-width:520px;font-size:.92rem;color:var(--suave)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tinta);
+  background:#fff;border:1px solid var(--linha);border-radius:3px}
+input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0}
+input[type=file]{padding:6px}
+button,.botao{display:inline-block;margin-top:16px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:var(--azul);border:1px solid var(--azul);border-radius:3px;text-decoration:none}
+button:hover,.botao:hover{background:#1B3778}
+.botao.leve,button.leve{background:#fff;color:var(--azul)}
+.botao.leve:hover,button.leve:hover{background:var(--azul-claro)}
+
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--linha)}
+th{font-weight:600;text-align:left;font-size:.88rem;color:var(--suave);background:#fff;border-bottom:2px solid var(--linha)}
+th,td{padding:7px 10px;vertical-align:top}
+table tr:nth-child(odd)>td{background:var(--faixa)}
+table tr:first-child>td{background:#fff}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabela-rolagem{overflow-x:auto}
+
+.erro{background:var(--carimbo-claro);border-left:4px solid var(--carimbo);padding:10px 14px;color:#6E1610}
+.aviso{background:var(--ambar-claro);border-left:4px solid var(--ambar);padding:10px 14px}
+.certo{background:var(--ok-claro);border-left:4px solid var(--ok);padding:10px 14px}
+.selo{display:inline-block;padding:1px 8px;border-radius:2px;font-size:.82rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.selo.alta{color:var(--carimbo)} .selo.media{color:var(--ambar)} .selo.baixa{color:var(--suave)}
+.selo.ok{color:var(--ok)} .selo.dif{color:var(--carimbo)} .selo.nada{color:var(--suave)}
+.migalha{font-size:.9rem;margin:0 0 8px}
+.linha-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.linha-form label{margin-top:0;min-width:160px;flex:0 1 auto}
+.linha-form button{margin-top:0}
+.recibo{background:#fff;border:1px solid var(--tinta)}
+.recibo header{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--tinta)}
+.recibo header b{font-size:1.05rem}
+.recibo table{border:0}
+.recibo th{border-bottom:1px solid var(--tinta)}
+.recibo tfoot td{border-top:1px solid var(--tinta);font-weight:600;background:#fff!important}
+.bases{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--tinta);font-size:.85rem}
+.bases div{padding:8px 10px;border-right:1px solid var(--linha)}
+.bases div:last-child{border-right:0}
+.bases b{display:block;font-size:.98rem}
+.liq{display:flex;justify-content:space-between;padding:10px 14px;border-top:2px solid var(--tinta);font-size:1.1rem}
+.assinatura{display:flex;justify-content:space-between;gap:20px;padding:28px 14px 14px;border-top:1px solid var(--linha);font-size:.9rem;flex-wrap:wrap}
+details.bloco{background:#fff;border:1px solid var(--linha);padding:10px 16px;margin-top:14px}
+details.bloco summary{font-weight:600;cursor:pointer}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 18px}
+.campos label{max-width:none}
+@media (max-width:700px){.bases{grid-template-columns:1fr 1fr}}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.grade2{grid-template-columns:1fr}.nav a{padding:10px 8px}}
+@media print{.topo,.nao-imprimir,form,details,.migalha{display:none!important}body{background:#fff}main{padding:0;max-width:none}.recibo{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="demo-faixa">Demonstração com dados fictícios. Navegue à vontade:
+nada é gravado e os botões de salvar estão desativados.</div>
+<style>.demo-faixa{background:#24479A;color:#fff;text-align:center;padding:8px 12px;
+font:14px "Segoe UI",system-ui,sans-serif}a.indisponivel{cursor:not-allowed;opacity:.6}</style>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  e.preventDefault();
+  if ((f.getAttribute('action') || '').indexOf('login') >= 0) { location.href = 'index.html'; return; }
+  alert('Demonstração: aqui o sistema gravaria ou calcularia. Nada é salvo nesta versão.');
+}, true);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.indisponivel');
+  if (a) { e.preventDefault(); alert('Esta tela não faz parte da demonstração.'); }
+});
+</script>
+
+<header class="topo"><div class="topo-in">
+  <a class="marca" href="index.html">Agente <span>DP</span></a>
+  
+  <nav class="nav" aria-label="Principal">
+    <a href="index.html" class="">Início</a>
+    <a href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html" class="">Agente de ponto</a>
+    <a href="apuracao.html" class="">Ponto</a>
+    <a href="folha__empresa_1_competencia_2026_11.html" class="">Folha</a>
+    <a href="funcionarios.html" class="">Funcionários</a>
+    <a href="empresas.html" class="atual">Cadastros</a>
+  </nav>
+  <div class="usuario-topo">
+    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <a href="usuarios.html" style="color:inherit">Usuários</a>
+    
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    
+  </div>
+</div></header>
+
+<main>
+
+<h1>Feriados 2026</h1>
+<p><a href="index.html">Início</a> | <a href="feriados.html">2025</a> |
+   <a href="feriados.html">2027</a></p>
+
+
+
+<table>
+  <tbody><tr><th>Data</th><th>Dia</th><th>Feriado</th><th>Abrangência</th><th>Fonte</th>
+      <th>Cancelar</th></tr>
+  
+  <tr>
+    <td>01/01/2026</td>
+    <td>qui</td>
+    <td>Confraternização Universal</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/1/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>03/04/2026</td>
+    <td>sex</td>
+    <td>Sexta-feira da Paixão</td>
+    <td>Nacional</td>
+    <td>Lei 9.093/1995</td>
+    
+    <td><form method="post" action="/feriados/2/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>10/04/2026</td>
+    <td>sex</td>
+    <td>Aniversário de Coxim</td>
+    <td>Municipal - Coxim/MS</td>
+    <td>Lei municipal de Coxim (número a confirmar)</td>
+    
+    <td><form method="post" action="/feriados/3/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>21/04/2026</td>
+    <td>ter</td>
+    <td>Tiradentes</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/4/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>01/05/2026</td>
+    <td>sex</td>
+    <td>Dia do Trabalho</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/5/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>07/09/2026</td>
+    <td>seg</td>
+    <td>Independência do Brasil</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/6/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>11/10/2026</td>
+    <td>dom</td>
+    <td>Criação do Estado de Mato Grosso do Sul</td>
+    <td>Estadual - MS</td>
+    <td>Lei estadual de MS (número a confirmar)</td>
+    
+    <td><form method="post" action="/feriados/7/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>12/10/2026</td>
+    <td>seg</td>
+    <td>Nossa Senhora Aparecida</td>
+    <td>Nacional</td>
+    <td>Lei 6.802/1980</td>
+    
+    <td><form method="post" action="/feriados/8/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>02/11/2026</td>
+    <td>seg</td>
+    <td>Finados</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/9/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>15/11/2026</td>
+    <td>dom</td>
+    <td>Proclamação da República</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/10/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>20/11/2026</td>
+    <td>sex</td>
+    <td>Dia Nacional de Zumbi e da Consciência Negra</td>
+    <td>Nacional</td>
+    <td>Lei 14.759/2023</td>
+    
+    <td><form method="post" action="/feriados/11/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+  <tr>
+    <td>25/12/2026</td>
+    <td>sex</td>
+    <td>Natal</td>
+    <td>Nacional</td>
+    <td>Lei 662/1949</td>
+    
+    <td><form method="post" action="/feriados/12/cancelar" style="margin:0">
+      <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+      <input name="motivo" placeholder="Motivo" required="" minlength="5">
+      <button type="submit" style="margin-top:4px">Cancelar</button>
+    </form></td>
+    
+  </tr>
+  
+</tbody></table>
+
+
+
+  
+  <form method="post" action="/feriados/carga-2026">
+    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <button type="submit">Carregar a lista de 2026 aprovada</button>
+  </form>
+  
+
+  <h2>Incluir feriado avulso</h2>
+  <form method="post" action="/feriados">
+    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <label>Data <input type="date" name="data" value="" required=""></label>
+    <label>Nome <input name="nome" value="" required=""></label>
+    <label>Abrangência
+      <select name="abrangencia" style="width:100%;padding:8px">
+        
+        <option value="NACIONAL">Nacional</option>
+        
+        <option value="ESTADUAL">Estadual</option>
+        
+        <option value="MUNICIPAL">Municipal</option>
+        
+      </select>
+    </label>
+    <label>UF (estadual ou municipal) <input name="uf" value="MS" maxlength="2"></label>
+    <label>Município (só municipal) <input name="municipio" value=""></label>
+    <label>Fonte (lei, decreto ou cláusula) <input name="fonte" value="" required=""></label>
+    <label>Motivo <input name="motivo" value="" required="" minlength="5"></label>
+    <button type="submit">Incluir feriado</button>
+  </form>
+
+
+</main>
+
+</body></html>
