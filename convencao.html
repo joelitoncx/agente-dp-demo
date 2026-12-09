@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="atual">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -156,10 +157,10 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
     <td>CCT cl. 9ª</td>
     <td>01/11/2024</td>
     <td>APROVADA</td>
-    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td><small>Regra aprovada pelo administrador (09/12/2026)</small></td>
     <td>
       <form method="post" action="/convencao/regra/1/revogar">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
         <button type="submit">Revogar</button>
       </form></td>
@@ -171,10 +172,10 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
     <td>CCT cl. 34ª</td>
     <td>01/11/2024</td>
     <td>APROVADA</td>
-    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td><small>Regra aprovada pelo administrador (09/12/2026)</small></td>
     <td>
       <form method="post" action="/convencao/regra/2/revogar">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
         <button type="submit">Revogar</button>
       </form></td>
@@ -186,10 +187,10 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
     <td>Critério de auditoria</td>
     <td>01/11/2024</td>
     <td>APROVADA</td>
-    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td><small>Regra aprovada pelo administrador (09/12/2026)</small></td>
     <td>
       <form method="post" action="/convencao/regra/3/revogar">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
         <button type="submit">Revogar</button>
       </form></td>
@@ -201,10 +202,10 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
     <td>CCT cl. 35ª, b</td>
     <td>01/11/2024</td>
     <td>APROVADA</td>
-    <td><small>Regra aprovada pelo administrador (08/12/2026)</small></td>
+    <td><small>Regra aprovada pelo administrador (09/12/2026)</small></td>
     <td>
       <form method="post" action="/convencao/regra/4/revogar">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input name="motivo" placeholder="Motivo da revogação" required="" minlength="5" maxlength="500">
         <button type="submit">Revogar</button>
       </form></td>
@@ -216,7 +217,7 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
 
 <h3>Feriados em que o trabalho é proibido (R16)</h3>
 <form method="post" action="/convencao/documento/1/proibidos">
-  <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+  <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
   
     <label><input type="checkbox" name="feriados" value="ANIVERSARIO_DE_COXIM"> Aniversário de Coxim</label><br>
   
@@ -250,7 +251,7 @@ A CLT (art. 614 §3º) veda a ultratividade das normas coletivas, e o STF confir
 
 <h3>Nova regra ou nova versão</h3>
 <form method="post" action="/convencao/documento/1/regra">
-  <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+  <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
   <label>Código (ex.: R5) <input name="codigo" required="" maxlength="5"></label>
   <label>Descrição <input name="descricao" required="" minlength="5" maxlength="500" size="60"></label>
   <label>Fonte (ex.: CCT cl. 9ª; CLT art. 59) <input name="fonte" required="" maxlength="200"></label>

@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -137,7 +138,7 @@ document.addEventListener('click', function (e) {
 <section>
   <h2>Novo usuário</h2>
   <form method="post" action="/usuarios/novo">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <label>Nome <input name="nome" required="" maxlength="120"></label>
     <label>E-mail (login) <input type="email" name="email" required=""></label>
     <label>Senha inicial (mínimo 12 caracteres) <input type="password" name="senha" required="" minlength="12" autocomplete="new-password"></label>
@@ -154,12 +155,12 @@ document.addEventListener('click', function (e) {
     
     <tr><td><strong>Ana Demonstração</strong><br><small class="fraco">demo@agentedp.local</small>
           <details><summary>Redefinir senha</summary>
-            <form method="post" action="/usuarios/1/senha"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+            <form method="post" action="/usuarios/1/senha"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
               <label>Nova senha <input type="password" name="senha" required="" minlength="12" autocomplete="new-password"></label>
               <button type="submit" class="leve">Redefinir</button></form></details></td>
         <td><div>Supermercado Bom Preço Ltda: Administrador do grupo</div>
           <details><summary>Alterar acesso</summary>
-            <form method="post" action="/usuarios/1/acesso"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+            <form method="post" action="/usuarios/1/acesso"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
               <label>Empresa <select name="empresa"><option value="1">Supermercado Bom Preço Ltda</option></select></label>
               <label>Perfil <select name="perfil"><option value="GESTOR_DP">Gestor de DP (calcula e grava)</option><option value="ANALISTA">Analista (somente leitura)</option><option value="AUDITOR_EXTERNO">Auditor externo (somente leitura, com prazo)</option><option value="ADMIN_GRUPO">Administrador do grupo</option></select></label>
               <label>Válido até <input type="date" name="expira"></label>

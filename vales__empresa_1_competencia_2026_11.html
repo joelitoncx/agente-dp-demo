@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vales e adiantamentos</title>
+<style>
+:root{
+  --papel:#F6F8F7; --faixa:#E6F0EA; --linha:#C9D6CE; --tinta:#1D2B24;
+  --suave:#5B6B63; --azul:#24479A; --azul-claro:#E8EDF8; --carimbo:#B3261E;
+  --carimbo-claro:#FBE9E7; --ambar:#9A6200; --ambar-claro:#FFF4DC; --ok:#2E6B3F; --ok-claro:#E5F2E8;
+  --fonte:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);
+  line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--azul)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:28px;min-height:54px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.15rem;color:var(--tinta);text-decoration:none;font-stretch:condensed;letter-spacing:.01em}
+.marca span{color:var(--azul)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav a{text-decoration:none;color:var(--suave);padding:15px 10px 13px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--tinta)}
+.nav a.atual{color:var(--tinta);border-bottom-color:var(--azul)}
+.usuario-topo{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:.9rem}
+.usuario-topo form{margin:0}
+.usuario-topo button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--suave);border:1px solid var(--linha)}
+
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.75rem;font-weight:600;font-stretch:condensed;margin:0 0 6px;line-height:1.2}
+h2{font-size:1.2rem;font-weight:600;margin:32px 0 10px}
+h3{font-size:1rem;font-weight:600;margin:20px 0 6px}
+p{max-width:75ch}
+small,.fraco{color:var(--suave)}
+
+label{display:block;margin-top:12px;max-width:520px;font-size:.92rem;color:var(--suave)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tinta);
+  background:#fff;border:1px solid var(--linha);border-radius:3px}
+input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0}
+input[type=file]{padding:6px}
+button,.botao{display:inline-block;margin-top:16px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:var(--azul);border:1px solid var(--azul);border-radius:3px;text-decoration:none}
+button:hover,.botao:hover{background:#1B3778}
+.botao.leve,button.leve{background:#fff;color:var(--azul)}
+.botao.leve:hover,button.leve:hover{background:var(--azul-claro)}
+
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--linha)}
+th{font-weight:600;text-align:left;font-size:.88rem;color:var(--suave);background:#fff;border-bottom:2px solid var(--linha)}
+th,td{padding:7px 10px;vertical-align:top}
+table tr:nth-child(odd)>td{background:var(--faixa)}
+table tr:first-child>td{background:#fff}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabela-rolagem{overflow-x:auto}
+
+.erro{background:var(--carimbo-claro);border-left:4px solid var(--carimbo);padding:10px 14px;color:#6E1610}
+.aviso{background:var(--ambar-claro);border-left:4px solid var(--ambar);padding:10px 14px}
+.certo{background:var(--ok-claro);border-left:4px solid var(--ok);padding:10px 14px}
+.selo{display:inline-block;padding:1px 8px;border-radius:2px;font-size:.82rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.selo.alta{color:var(--carimbo)} .selo.media{color:var(--ambar)} .selo.baixa{color:var(--suave)}
+.selo.ok{color:var(--ok)} .selo.dif{color:var(--carimbo)} .selo.nada{color:var(--suave)}
+.migalha{font-size:.9rem;margin:0 0 8px}
+.linha-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.linha-form label{margin-top:0;min-width:160px;flex:0 1 auto}
+.linha-form button{margin-top:0}
+.recibo{background:#fff;border:1px solid var(--tinta)}
+.recibo header{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--tinta)}
+.recibo header b{font-size:1.05rem}
+.recibo table{border:0}
+.recibo th{border-bottom:1px solid var(--tinta)}
+.recibo tfoot td{border-top:1px solid var(--tinta);font-weight:600;background:#fff!important}
+.bases{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--tinta);font-size:.85rem}
+.bases div{padding:8px 10px;border-right:1px solid var(--linha)}
+.bases div:last-child{border-right:0}
+.bases b{display:block;font-size:.98rem}
+.liq{display:flex;justify-content:space-between;padding:10px 14px;border-top:2px solid var(--tinta);font-size:1.1rem}
+.assinatura{display:flex;justify-content:space-between;gap:20px;padding:28px 14px 14px;border-top:1px solid var(--linha);font-size:.9rem;flex-wrap:wrap}
+details.bloco{background:#fff;border:1px solid var(--linha);padding:10px 16px;margin-top:14px}
+details.bloco summary{font-weight:600;cursor:pointer}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 18px}
+.campos label{max-width:none}
+@media (max-width:700px){.bases{grid-template-columns:1fr 1fr}}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.grade2{grid-template-columns:1fr}.nav a{padding:10px 8px}}
+@media print{.topo,.nao-imprimir,form,details,.migalha{display:none!important}body{background:#fff}main{padding:0;max-width:none}.recibo{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="demo-faixa">Demonstração com dados fictícios. Navegue à vontade:
+nada é gravado e os botões de salvar estão desativados.</div>
+<style>.demo-faixa{background:#24479A;color:#fff;text-align:center;padding:8px 12px;
+font:14px "Segoe UI",system-ui,sans-serif}a.indisponivel{cursor:not-allowed;opacity:.6}</style>
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target;
+  e.preventDefault();
+  if ((f.getAttribute('action') || '').indexOf('login') >= 0) { location.href = 'index.html'; return; }
+  alert('Demonstração: aqui o sistema gravaria ou calcularia. Nada é salvo nesta versão.');
+}, true);
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.indisponivel');
+  if (a) { e.preventDefault(); alert('Esta tela não faz parte da demonstração.'); }
+});
+</script>
+
+<header class="topo"><div class="topo-in">
+  <a class="marca" href="index.html">Agente <span>DP</span></a>
+  
+  <nav class="nav" aria-label="Principal">
+    <a href="index.html" class="">Início</a>
+    <a href="agente__situacao_todos_de_2026_11_01_ate_2026_12_08.html" class="">Agente de ponto</a>
+    <a href="apuracao.html" class="">Ponto</a>
+    <a href="folha__empresa_1_competencia_2026_11.html" class="atual">Folha</a>
+    <a href="funcionarios.html" class="">Funcionários</a>
+    <a href="empresas.html" class="">Cadastros</a>
+  </nav>
+  <div class="usuario-topo">
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
+    <a href="usuarios.html" style="color:inherit">Usuários</a>
+    
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
+    
+  </div>
+</div></header>
+
+<main>
+
+<style>
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 18px}
+.campos label{max-width:none}
+.lancar{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--azul);padding:14px 18px;margin:16px 0}
+.lancar h2{margin-top:0}
+tr.cancelado td{color:var(--suave);text-decoration:line-through}
+tr.cancelado td.acoes{text-decoration:none}
+form.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin:0}
+form.inline label{margin:0}
+</style>
+<h1>Vales e adiantamentos</h1>
+<p class="fraco">Muitos vales de uma vez? Use <b>Folha &gt; Importar lançamentos e vales (planilha)</b> (<a href="folha_1_2026-11_importar.html">abrir</a>).</p>
+<p class="fraco">Lance cada vale no dia em que foi pago. A folha da competência desconta o adiantamento fixo do funcionário mais a soma dos vales. Se nos lançamentos da folha você informar o adiantamento do mês à mão, vale o valor informado.</p>
+
+<form method="get" action="/vales" class="inline nao-imprimir">
+  <label>Empresa <select name="empresa" required="">
+    <option value="">Escolha</option>
+    <option value="1" selected="">Supermercado Bom Preço Ltda</option>
+  </select></label>
+  <label>Folha de <input type="month" name="competencia" value="2026-11"></label>
+  <button type="submit">Abrir</button>
+</form>
+
+
+
+
+
+
+
+<section class="lancar">
+  <h2>Lançar vale</h2>
+  <form method="post" action="/vales">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+    <input type="hidden" name="empresa" value="1">
+    <input type="hidden" name="competencia" value="2026-11">
+    <div class="campos">
+      <label>Funcionário <select name="vinculo" required="">
+        <option value="">Escolha</option>
+        <option value="4">Antônio Carlos Ferreira (104)</option><option value="1">Carlos Henrique Moreira (101)</option><option value="2">Juliana Prado Ribeiro (102)</option><option value="6">Lucas Martins Rocha (106)</option><option value="5">Patrícia Gomes Alves (105)</option><option value="3">Rafael Souza Lima (103)</option>
+      </select></label>
+      <label>Data do pagamento <input type="date" name="data" value="2026-12-09" required=""></label>
+      <label>Valor (R$) <input name="valor" inputmode="decimal" required=""></label>
+      <label>Tipo <select name="tipo"><option value="VALE">Vale</option><option value="QUINZENA">Adiantamento quinzenal</option><option value="QUEBRA_CAIXA">Quebra de caixa</option><option value="OUTRO">Outro desconto</option></select></label>
+      <label>Desconta na folha de <input type="month" name="desconto_em" value="2026-11"></label>
+      <label>Observação <input name="observacao" maxlength="200" placeholder="opcional"></label>
+    </div>
+    <button type="submit">Lançar vale</button>
+  </form>
+</section>
+
+<h2>Total a descontar na folha de 11/2026</h2>
+
+<table>
+  <tbody><tr><th>Funcionário</th><th class="n">Vales</th><th class="n">Soma dos vales</th><th class="n">Adiantamento fixo</th><th class="n">Total</th></tr>
+  
+  <tr><td>Antônio Carlos Ferreira <small class="fraco">Matr. 104</small></td><td class="n">0</td>
+      <td class="n">0,00</td><td class="n">1.000,00</td><td class="n"><b>1.000,00</b></td></tr>
+  
+  <tr><td>Carlos Henrique Moreira <small class="fraco">Matr. 101</small></td><td class="n">1</td>
+      <td class="n">800,00</td><td class="n">800,00</td><td class="n"><b>1.600,00</b></td></tr>
+  
+  <tr><td>Juliana Prado Ribeiro <small class="fraco">Matr. 102</small></td><td class="n">1</td>
+      <td class="n">150,00</td><td class="n">—</td><td class="n"><b>150,00</b></td></tr>
+  
+  <tr><td>Rafael Souza Lima <small class="fraco">Matr. 103</small></td><td class="n">1</td>
+      <td class="n">300,00</td><td class="n">500,00</td><td class="n"><b>800,00</b></td></tr>
+  
+  <tr><th colspan="4">Total da empresa</th><th class="n">3.550,00</th></tr>
+</tbody></table>
+
+
+<h2>Vales lançados (3)</h2>
+
+
+<table>
+  <tbody><tr><th>Data</th><th>Funcionário</th><th>Tipo</th><th class="n">Valor</th><th>Observação</th><th class="nao-imprimir"></th></tr>
+  
+  <tr class="">
+    <td>14/11/2026</td>
+    <td>Juliana Prado Ribeiro</td>
+    <td>Vale</td><td class="n">150,00</td><td>Vale pedido no caixa</td>
+    <td class="acoes nao-imprimir">
+      <a href="#" class="indisponivel">Recibo</a>
+      <form class="inline" method="post" action="/vales/1/cancelar">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+        <label>Motivo <input name="motivo" minlength="5" maxlength="500" required=""></label>
+        <button type="submit">Cancelar</button>
+      </form></td>
+  </tr>
+  
+  <tr class="">
+    <td>15/11/2026</td>
+    <td>Carlos Henrique Moreira</td>
+    <td>Adiantamento quinzenal</td><td class="n">800,00</td><td>Adiantamento quinzenal</td>
+    <td class="acoes nao-imprimir">
+      <a href="#" class="indisponivel">Recibo</a>
+      <form class="inline" method="post" action="/vales/3/cancelar">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+        <label>Motivo <input name="motivo" minlength="5" maxlength="500" required=""></label>
+        <button type="submit">Cancelar</button>
+      </form></td>
+  </tr>
+  
+  <tr class="">
+    <td>20/11/2026</td>
+    <td>Rafael Souza Lima</td>
+    <td>Vale</td><td class="n">300,00</td><td></td>
+    <td class="acoes nao-imprimir">
+      <a href="#" class="indisponivel">Recibo</a>
+      <form class="inline" method="post" action="/vales/2/cancelar">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+        <label>Motivo <input name="motivo" minlength="5" maxlength="500" required=""></label>
+        <button type="submit">Cancelar</button>
+      </form></td>
+  </tr>
+  
+</tbody></table>
+
+
+
+</main>
+
+</body></html>

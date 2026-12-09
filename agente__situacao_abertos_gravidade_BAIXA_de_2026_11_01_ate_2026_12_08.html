@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -151,12 +152,12 @@ details button{margin-top:8px;padding:6px 12px}
 <div class="cabeca">
   <div>
     <h1>Agente de ponto</h1>
-    <p class="fraco">Ocorrências do ponto de cada dia, a partir dos AEJ da pasta <code>/tmp/demo_aej</code>.
+    <p class="fraco">Ocorrências do ponto de cada dia, a partir dos AEJ da pasta <code>/home/claude/proj/arquivos_dp</code>.
       Tudo aqui é sinalização para conferir; nada é descontado sozinho.</p>
   </div>
   
   <form method="post" action="/agente/rodar">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <button type="submit">Buscar AEJ agora</button>
   </form>
   
@@ -215,7 +216,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/23/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -242,7 +243,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/22/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -269,7 +270,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/8/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -296,7 +297,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/7/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -323,7 +324,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/19/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -350,7 +351,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/6/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -377,7 +378,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/16/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -404,7 +405,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/5/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -431,7 +432,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/4/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -458,7 +459,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/3/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -485,7 +486,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/2/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -512,7 +513,7 @@ details button{margin-top:8px;padding:6px 12px}
       <details>
         <summary>Tratar</summary>
         <form method="post" action="/agente/alerta/1/tratar">
-          <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+          <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
           <input type="hidden" name="volta" value="/agente?situacao=abertos&amp;gravidade=BAIXA&amp;de=2026-11-01&amp;ate=2026-12-08">
           <label>Situação
             <select name="situacao" required="">
@@ -539,7 +540,7 @@ details button{margin-top:8px;padding:6px 12px}
     <table>
       <tbody><tr><th>Quando</th><th class="n">Importados</th><th class="n">Alertas novos</th></tr>
       
-      <tr><td>08/12 08:21<br><small>2 arquivo(s) na pasta; 2 importado(s); 41 alerta(s) novo(s).</small></td>
+      <tr><td>09/12 08:27<br><small>2 arquivo(s) na pasta; 2 importado(s); 41 alerta(s) novo(s).</small></td>
           <td class="n">2</td><td class="n">41</td></tr>
       
     </tbody></table>

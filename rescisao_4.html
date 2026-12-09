@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -138,7 +139,7 @@ document.addEventListener('click', function (e) {
 <section class="nao-imprimir">
   <h2>Dados da rescisão</h2>
   <form method="post" action="/rescisao/4/calcular">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <label>Tipo
       <select name="tipo"><option value="SEM_JUSTA_CAUSA" selected="">Dispensa sem justa causa</option><option value="PEDIDO">Pedido de demissão</option><option value="JUSTA_CAUSA">Dispensa por justa causa</option><option value="ACORDO">Acordo entre as partes (CLT art. 484-A)</option><option value="FIM_EXPERIENCIA">Término do contrato de experiência</option><option value="ANTECIPADA_EMPREGADOR">Rescisão antecipada do contrato a prazo pelo empregador (art. 479)</option><option value="ANTECIPADA_EMPREGADO">Rescisão antecipada do contrato a prazo pelo empregado (art. 480)</option></select></label>
     <label>Aviso prévio
@@ -153,7 +154,7 @@ document.addEventListener('click', function (e) {
     </div>
     <h3>Estabilidades (marque se houver)</h3>
     <label><input type="checkbox" name="est_gestante" value="1"> empregada gestante: estabilidade até 5 meses após o parto (CCT cl. 19ª)</label><label><input type="checkbox" name="est_acidente" value="1"> acidente de trabalho: estabilidade de 12 meses após o auxílio (CCT cl. 21ª)</label><label><input type="checkbox" name="est_doenca" value="1"> retorno de auxílio-doença: estabilidade igual ao afastamento, até 90 dias (CCT cl. 22ª)</label><label><input type="checkbox" name="est_aposentadoria" value="1"> 10 anos ou mais e a 1 ano da aposentadoria (CCT cl. 26ª)</label><label><input type="checkbox" name="est_militar" value="1"> serviço militar: até 30 dias após a baixa (CCT cl. 20ª)</label><label><input type="checkbox" name="est_cipa" value="1"> membro da CIPA ou dirigente sindical</label>
-    <button type="submit">Calcular rescisão</button>
+    <button type="submit">Calcular rescisão</button> <small class="fraco">Calcule de novo depois de alterar o cadastro.</small>
   </form>
   <p class="fraco">Horas extras e noturno do mês de saída vêm do ponto, como na folha. Férias vencidas vêm dos períodos aquisitivos (tela Férias).</p>
 </section>
@@ -181,12 +182,12 @@ document.addEventListener('click', function (e) {
         <td class="n">324,20</td>
         <td class="n"></td></tr>
     
-    <tr><td>Hora extra 60%</td><td class="n">0.50</td>
-        <td class="n">11,72</td>
+    <tr><td>Hora extra 60%</td><td class="n">0.30</td>
+        <td class="n">7,03</td>
         <td class="n"></td></tr>
     
     <tr><td>D.S.R. sobre horas extras e noturno</td><td class="n">7 Dias</td>
-        <td class="n">3,57</td>
+        <td class="n">2,14</td>
         <td class="n"></td></tr>
     
     <tr><td>Desconto de adiantamento (vales)</td><td class="n"></td>
@@ -194,68 +195,68 @@ document.addEventListener('click', function (e) {
         <td class="n">1.000,00</td></tr>
     
     <tr><td>Aviso prévio indenizado</td><td class="n">51 Dias</td>
-        <td class="n">5.577,00</td>
+        <td class="n">5.576,15</td>
         <td class="n"></td></tr>
     
     <tr><td>13º salário proporcional de 2026</td><td class="n">12/12</td>
-        <td class="n">3.280,59</td>
+        <td class="n">3.280,09</td>
         <td class="n"></td></tr>
     
     <tr><td>13º salário proporcional de 2027</td><td class="n">1/12</td>
-        <td class="n">273,38</td>
+        <td class="n">273,34</td>
         <td class="n"></td></tr>
     
     <tr><td>Férias vencidas indenizadas</td><td class="n">180 Dias</td>
-        <td class="n">19.683,54</td>
+        <td class="n">19.680,54</td>
         <td class="n"></td></tr>
     
     <tr><td>1/3 sobre férias vencidas</td><td class="n"></td>
-        <td class="n">6.561,18</td>
+        <td class="n">6.560,18</td>
         <td class="n"></td></tr>
     
     <tr><td>Dobra de férias vencidas (art. 137)</td><td class="n">150 Dias</td>
-        <td class="n">16.402,95</td>
+        <td class="n">16.400,45</td>
         <td class="n"></td></tr>
     
     <tr><td>1/3 sobre a dobra</td><td class="n"></td>
-        <td class="n">5.467,65</td>
+        <td class="n">5.466,82</td>
         <td class="n"></td></tr>
     
     <tr><td>Férias proporcionais indenizadas</td><td class="n">5/12</td>
-        <td class="n">1.366,91</td>
+        <td class="n">1.366,70</td>
         <td class="n"></td></tr>
     
     <tr><td>1/3 sobre férias proporcionais</td><td class="n"></td>
-        <td class="n">455,64</td>
+        <td class="n">455,57</td>
         <td class="n"></td></tr>
     
-    <tr><td>INSS sobre saldo de salário</td><td class="n">8.56 %</td>
+    <tr><td>INSS sobre saldo de salário</td><td class="n">8.55 %</td>
         <td class="n"></td>
-        <td class="n">277,32</td></tr>
+        <td class="n">276,59</td></tr>
     
-    <tr><td>INSS sobre 13º</td><td class="n">8.87 %</td>
+    <tr><td>INSS sobre 13º</td><td class="n">8.86 %</td>
         <td class="n"></td>
-        <td class="n">315,06</td></tr>
+        <td class="n">315,00</td></tr>
     
-    </tbody><tfoot><tr><td colspan="2">Totais</td><td class="n">62.308,33</td><td class="n">1.592,38</td></tr></tfoot>
+    </tbody><tfoot><tr><td colspan="2">Totais</td><td class="n">62.293,21</td><td class="n">1.591,59</td></tr></tfoot>
   </table>
-  <div class="liq"><span>Líquido a receber</span><b>60.715,95</b></div>
+  <div class="liq"><span>Líquido a receber</span><b>60.701,62</b></div>
   <div class="bases">
-    <div>Base INSS<b>3.239,49</b></div>
-    <div>INSS<b>592,38</b></div>
-    <div>Base IRRF<b>2.393,40</b></div>
-    <div>Base FGTS<b>12.370,46</b></div>
-    <div>FGTS<b>989,64</b></div>
+    <div>Base INSS<b>3.233,37</b></div>
+    <div>INSS<b>591,59</b></div>
+    <div>Base IRRF<b>2.388,01</b></div>
+    <div>Base FGTS<b>12.362,95</b></div>
+    <div>FGTS<b>989,04</b></div>
   </div>
   
-  <div class="liq" style="font-size:.95rem"><span>Multa do FGTS (40%), depósito no FGTS Digital</span><b>7.775,86</b></div>
+  <div class="liq" style="font-size:.95rem"><span>Multa do FGTS (40%), depósito no FGTS Digital</span><b>7.775,62</b></div>
   
   <div class="assinatura"><span>Local e data: ______________________</span><span>Assinatura: ______________________________</span></div>
 </div>
   <p class="fraco nao-imprimir">Para imprimir, use Ctrl+P. O termo oficial (TRCT) continua saindo do sistema do contador.</p>
-  <details class="bloco nao-imprimir"><summary>Como o sistema calculou</summary><ul><li>Média de 12 mês(es): extras 2.04 h a 60%, 0.00 h a 80%, 0.00 h a 100%, noturno 0.00 h; DSR 8,52; comissões 0,00; valor da hora atual 14.6555; média mensal 56,39.</li><li>Maior remuneração = 3.224,20 + média de variáveis 56,39 = 3.280,59 (CCT cl. 15ª).</li><li>Saldo de salário: 30 dia(s) do mês de saída.</li><li>Aviso prévio: 30 + 3 x 7 ano(s) = 51 dias (Lei 12.506/2011); projeção até 20/01/2027 (OJ 82 SDI-1). Sem INSS e IRRF; com FGTS.</li><li>13º 2026 = 3.280,59 / 12 x 12 avos = 3.280,59.</li><li>13º 2027 = 3.280,59 / 12 x 1 avos = 273,38.</li><li>Férias proporcionais: 5/12 do período iniciado em 12/08/2026 (fração de 15 dias = 1 avo); indenizadas, sem INSS, FGTS e IRRF.</li><li>INSS do mês sobre 3.239,49 = 277,32. Base IRRF = 3.239,49 - 846,09 (INSS + 3 dependente(s)) = 2.393,40; tabela 0,00; redução Lei 15.270/2025 0,00; IRRF 0,00.</li><li>13º com INSS (315,06) e IRRF exclusivo (Base IRRF = 3.553,97 - 883,83 (INSS + 3 dependente(s)) = 2.670,14; tabela 18,10; redução Lei 15.270/2025 18,10; IRRF 0,00.)</li><li>Multa do FGTS 40% sobre 18.450,00 de saldo + 989,64 desta rescisão = 7.775,86 (recolhida no FGTS Digital, não entra no líquido).</li><li>Pagamento até 10/12/2026: 10 dias do término (CLT art. 477 par. 6º), antecipando se cair em sábado, domingo ou feriado (CCT cl. 16ª). Atraso gera multa de um salário.</li><li>Férias vencidas: 12/08/2020 a 11/08/2021, saldo 30 dias; 12/08/2021 a 11/08/2022, saldo 30 dias; 12/08/2022 a 11/08/2023, saldo 30 dias; 12/08/2023 a 11/08/2024, saldo 30 dias; 12/08/2024 a 11/08/2025, saldo 30 dias; 12/08/2025 a 11/08/2026, saldo 30 dias</li></ul></details>
+  <details class="bloco nao-imprimir"><summary>Como o sistema calculou</summary><ul><li>Média de 12 mês(es): extras 2.02 h a 60%, 0.00 h a 80%, 0.00 h a 100%, noturno 0.00 h; DSR 8,41; comissões 0,00; valor da hora atual 14.6555; média mensal 55,89.</li><li>Maior remuneração = 3.224,20 + média de variáveis 55,89 = 3.280,09 (CCT cl. 15ª).</li><li>Saldo de salário: 30 dia(s) do mês de saída.</li><li>Aviso prévio: 30 + 3 x 7 ano(s) = 51 dias (Lei 12.506/2011); projeção até 20/01/2027 (OJ 82 SDI-1). Sem INSS e IRRF; com FGTS.</li><li>13º 2026 = 3.280,09 / 12 x 12 avos = 3.280,09.</li><li>13º 2027 = 3.280,09 / 12 x 1 avos = 273,34.</li><li>Férias proporcionais: 5/12 do período iniciado em 12/08/2026 (fração de 15 dias = 1 avo); indenizadas, sem INSS, FGTS e IRRF.</li><li>INSS do mês sobre 3.233,37 = 276,59. Base IRRF = 3.233,37 - 845,36 (INSS + 3 dependente(s)) = 2.388,01; tabela 0,00; redução Lei 15.270/2025 0,00; IRRF 0,00.</li><li>13º com INSS (315,00) e IRRF exclusivo (Base IRRF = 3.553,43 - 883,77 (INSS + 3 dependente(s)) = 2.669,66; tabela 18,06; redução Lei 15.270/2025 18,06; IRRF 0,00.)</li><li>Multa do FGTS 40% sobre 18.450,00 de saldo + 989,04 desta rescisão = 7.775,62 (recolhida no FGTS Digital, não entra no líquido).</li><li>Pagamento até 10/12/2026: 10 dias do término (CLT art. 477 par. 6º), antecipando se cair em sábado, domingo ou feriado (CCT cl. 16ª). Atraso gera multa de um salário.</li><li>Férias vencidas: 12/08/2020 a 11/08/2021, saldo 30 dias; 12/08/2021 a 11/08/2022, saldo 30 dias; 12/08/2022 a 11/08/2023, saldo 30 dias; 12/08/2023 a 11/08/2024, saldo 30 dias; 12/08/2024 a 11/08/2025, saldo 30 dias; 12/08/2025 a 11/08/2026, saldo 30 dias</li></ul></details>
   <form method="post" action="/rescisao/4/registrar" class="nao-imprimir">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <input type="hidden" name="tipo" value="SEM_JUSTA_CAUSA"><input type="hidden" name="aviso" value="INDENIZADO"><input type="hidden" name="desligamento" value="2026-11-30"><input type="hidden" name="data_aviso" value=""><input type="hidden" name="fim_contrato" value=""><input type="hidden" name="saldo_fgts" value="18.450,00"><input type="hidden" name="primeira_13" value=""><input type="hidden" name="medias" value="">
     <label>Guardar como
       <select name="situacao"><option value="SIMULADA">Simulação</option><option value="CONFIRMADA">Rescisão confirmada</option></select></label>

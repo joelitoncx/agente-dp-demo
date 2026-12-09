@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -135,11 +136,11 @@ document.addEventListener('click', function (e) {
 
   <p>Para falta leve: atraso, falta injustificada, descumprimento de regra.</p>
   <form method="post" action="/documentos/novo" style="max-width:640px">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <input type="hidden" name="vinculo" value="2">
     <input type="hidden" name="modelo" value="ADVERTENCIA">
     <input type="hidden" name="alerta" value="">
-    <label>Data do documento <input type="date" name="data_doc" value="2026-12-08" required=""></label>
+    <label>Data do documento <input type="date" name="data_doc" value="2026-12-09" required=""></label>
     
       <label>Data da ocorrência
       <input type="date" name="data_ocorrencia" value="" required="">

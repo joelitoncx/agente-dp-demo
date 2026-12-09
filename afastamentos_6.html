@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -141,7 +142,7 @@ document.addEventListener('click', function (e) {
      1º período termina em <strong>10/12/2026</strong>, contrato termina em <strong>24/01/2027</strong>.
      </p>
   <form method="post" action="/afastamentos/6/experiencia" class="linha-form">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <label>Primeiro período (dias) <input name="primeiro" inputmode="numeric" value="45"></label>
     <label>Total com prorrogação (dias) <input name="total" inputmode="numeric" value="90"></label>
     <button type="submit" class="leve">Salvar prazos</button>
@@ -153,7 +154,7 @@ document.addEventListener('click', function (e) {
 <section>
   <h2>Lançar</h2>
   <form method="post" action="/afastamentos/6">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <label>Tipo <select name="tipo"><option value="ATESTADO" selected="">Atestado médico</option><option value="ATESTADO_ACOMPANHANTE">Atestado de acompanhante (CCT cl. 29ª)</option><option value="FALTA_JUSTIFICADA">Falta justificada</option><option value="FALTA_INJUSTIFICADA">Falta injustificada</option><option value="AUXILIO_DOENCA">Auxílio-doença (INSS)</option><option value="ACIDENTE_TRABALHO">Acidente de trabalho</option><option value="LICENCA_MATERNIDADE">Licença-maternidade</option><option value="LICENCA_PATERNIDADE">Licença-paternidade</option><option value="LICENCA_LEGAL">Licença legal (art. 473 CLT)</option><option value="SUSPENSAO">Suspensão disciplinar</option><option value="FERIAS">Férias (registro externo)</option><option value="OUTRO">Outro</option></select></label>
     <div class="campos">
       <label>Início <input type="date" name="inicio" value="" required=""></label>

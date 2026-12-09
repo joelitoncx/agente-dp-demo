@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -153,7 +154,13 @@ details.bloco[open] summary{margin-bottom:6px}
 </style>
 <p class="migalha"><a href="folha__empresa_1_competencia_2026_11.html">Folha 11/2026</a></p>
 <h1>Carlos Henrique Moreira</h1>
-<nav class="atalhos nao-imprimir" aria-label="Outras rotinas do funcionário"><a href="ferias_1.html">Férias</a><a href="decimo_1__ano_2026_parcela_2.html">13º salário</a><a href="rescisao_1.html">Rescisão</a><a href="afastamentos_1.html">Afastamentos e contrato</a><a href="documentos_novo__vinculo_1.html">Documentos</a></nav>
+
+<p class="nao-imprimir calcular"><a class="botao" href="folha_1_2026-11_vinculo_1.html">Calcular</a>
+  <small class="fraco">Refaz o cálculo com o cadastro, o ponto e os lançamentos atuais. Use depois de alterar um cadastro.</small></p>
+<nav class="atalhos nao-imprimir" aria-label="Outras rotinas do funcionário"><a href="ferias_1.html">Férias</a><a href="decimo_1__ano_2026_parcela_2.html">13º salário</a><a href="rescisao_1.html">Rescisão</a><a href="afastamentos_1.html">Afastamentos e contrato</a><a href="funcionarios_1.html">Adicionais (cadastro)</a><a href="documentos_novo__vinculo_1.html">Documentos</a></nav>
+<p class="nao-imprimir"><a class="botao leve" href="folha_1_2026-11_vinculo_1_holerite__origem_sistema.html">Ver holerite do sistema</a>
+  <a class="botao leve" href="folha_1_2026-11_vinculo_1_holerite__origem_contador.html">Ver holerite do contador</a>
+  <a class="botao leve" href="folha_1_2026-11_vinculo_1_holerite__origem_ambos.html">Os dois lado a lado (imprimir/PDF)</a></p>
 <p class="fraco">Matrícula 101. Padeiro, Padaria. Admissão em 03/05/2021.</p>
 
 
@@ -185,31 +192,31 @@ details.bloco[open] summary{margin-bottom:6px}
             <td class="n">236,76</td>
             <td class="n"></td></tr>
         
-        <tr><td>Hora extra 80%</td><td class="n">1.20</td>
-            <td class="n">31,96</td>
+        <tr><td>Hora extra 80%</td><td class="n">1.12</td>
+            <td class="n">29,83</td>
             <td class="n"></td></tr>
         
         <tr><td>D.S.R. sobre horas extras e noturno</td><td class="n">7 Dias</td>
-            <td class="n">81,78</td>
+            <td class="n">81,14</td>
             <td class="n"></td></tr>
         
         <tr><td>INSS</td><td class="n">8.91 %</td>
             <td class="n"></td>
-            <td class="n">321,30</td></tr>
+            <td class="n">320,97</td></tr>
         
         <tr><td>Desconto de adiantamento (vales)</td><td class="n"></td>
             <td class="n"></td>
-            <td class="n">800,00</td></tr>
+            <td class="n">1.600,00</td></tr>
         
-        </tbody><tfoot><tr><td colspan="2">Totais</td><td class="n">3.605,95</td><td class="n">1.121,30</td></tr></tfoot>
+        </tbody><tfoot><tr><td colspan="2">Totais</td><td class="n">3.603,18</td><td class="n">1.920,97</td></tr></tfoot>
       </table>
-      <div class="liq"><span>Líquido</span><b>2.484,65</b></div>
+      <div class="liq"><span>Líquido</span><b>1.682,21</b></div>
       <div class="bases">
         <div>Salário base<b>2.631,25</b></div>
-        <div>Base INSS<b>3.605,95</b></div>
-        <div>Base FGTS<b>3.605,95</b></div>
-        <div>FGTS do mês<b>288,48</b></div>
-        <div>Base IRRF<b>2.905,47</b></div>
+        <div>Base INSS<b>3.603,18</b></div>
+        <div>Base FGTS<b>3.603,18</b></div>
+        <div>FGTS do mês<b>288,25</b></div>
+        <div>Base IRRF<b>2.903,03</b></div>
       </div>
     </div>
     
@@ -220,6 +227,7 @@ details.bloco[open] summary{margin-bottom:6px}
     
       
       <p class="erro">3 diferença(s) encontrada(s).</p>
+      
       <table>
         <tbody><tr><th>Verba</th><th class="n">Sistema</th><th class="n">Contador</th><th class="n">Diferença</th></tr>
         
@@ -249,68 +257,68 @@ details.bloco[open] summary{margin-bottom:6px}
         
         <tr><td>Hora extra 80% <small>cód. 20076</small>
               </td>
-            <td class="n">31,96<small>1.20</small></td>
-            <td class="n">31,96<small>1.20</small></td>
+            <td class="n">29,83<small>1.12</small></td>
+            <td class="n">29,83<small>1.12</small></td>
             <td class="n ">✓</td></tr>
         
         <tr><td>DSR sobre extras/noturno <small>cód. 10066</small>
               </td>
-            <td class="n">81,78<small>7 Dias</small></td>
-            <td class="n">81,78<small>7 Dias</small></td>
+            <td class="n">81,14<small>7 Dias</small></td>
+            <td class="n">81,14<small>7 Dias</small></td>
             <td class="n ">✓</td></tr>
         
         <tr><td>INSS <small>cód. 19998</small>
               </td>
-            <td class="n">321,30<small>8.91 %</small></td>
-            <td class="n">321,30<small>8.91 %</small></td>
+            <td class="n">320,97<small>8.91 %</small></td>
+            <td class="n">320,97<small>8.91 %</small></td>
             <td class="n ">✓</td></tr>
         
         <tr><td>Adiantamento (vales) <small>cód. 20102</small>
               </td>
-            <td class="n">800,00</td>
-            <td class="n">800,00</td>
+            <td class="n">1.600,00</td>
+            <td class="n">1.600,00</td>
             <td class="n ">✓</td></tr>
         
         <tr><td>Total de vencimentos
               <small>Diferença vem das verbas acima.</small></td>
-            <td class="n">3.605,95</td>
-            <td class="n">3.700,65</td>
+            <td class="n">3.603,18</td>
+            <td class="n">3.697,88</td>
             <td class="n dif">94,70</td></tr>
         
         <tr><td>Total de descontos
               </td>
-            <td class="n">1.121,30</td>
-            <td class="n">1.121,30</td>
+            <td class="n">1.920,97</td>
+            <td class="n">1.920,97</td>
             <td class="n ">✓</td></tr>
         
         <tr><td>Líquido
               <small>Diferença vem das verbas acima.</small></td>
-            <td class="n">2.484,65</td>
-            <td class="n">2.579,35</td>
+            <td class="n">1.682,21</td>
+            <td class="n">1.776,91</td>
             <td class="n dif">94,70</td></tr>
         
         <tr><td>Base do INSS
               </td>
-            <td class="n">3.605,95</td>
-            <td class="n">3.605,95</td>
+            <td class="n">3.603,18</td>
+            <td class="n">3.603,18</td>
             <td class="n ">✓</td></tr>
         
         <tr><td>Base do FGTS
               </td>
-            <td class="n">3.605,95</td>
-            <td class="n">3.605,95</td>
+            <td class="n">3.603,18</td>
+            <td class="n">3.603,18</td>
             <td class="n ">✓</td></tr>
         
         <tr><td>FGTS do mês
               </td>
-            <td class="n">288,48</td>
-            <td class="n">288,48</td>
+            <td class="n">288,25</td>
+            <td class="n">288,25</td>
             <td class="n ">✓</td></tr>
         
         <tr><td>Base do IRRF
               </td>
-            <td class="n">2.905,47</td>
-            <td class="n">2.905,47</td>
+            <td class="n">2.903,03</td>
+            <td class="n">2.903,03</td>
             <td class="n ">✓</td></tr>
         
         
@@ -326,6 +334,7 @@ details.bloco[open] summary{margin-bottom:6px}
       <tr><td>Extras 60% / 80% / 100%</td><td class="n">10:00 / 01:12 / 00:00</td></tr>
       <tr><td>Noturno (horas reais)</td><td class="n">00:00</td></tr>
       <tr><td>Abaixo da jornada (fora da tolerância)</td><td class="n">00:00</td></tr>
+      
       <tr><td>Sem marcação em dia habitual</td><td class="n">nenhum</td></tr>
     </tbody></table>
     <p class="fraco">Ponto coberto de 01/11 a 30/11. Faltas e atrasos só entram no holerite quando você lança abaixo.</p>
@@ -337,18 +346,24 @@ details.bloco[open] summary{margin-bottom:6px}
   <summary>Lançamentos de 11/2026</summary>
   <p class="fraco">Horas em branco usam o ponto. Preencha só o que precisa mudar ou acrescentar. Cada gravação vira uma nova versão, com motivo.</p>
   <form method="post" action="/folha/1/2026-11/vinculo/1/variaveis">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <div class="campos">
-      <label>Faltas (dias) <input name="faltas_dias" inputmode="numeric" value=""></label>
+      <label>Faltas (dias; meia falta = 0,5) <input name="faltas_dias" inputmode="decimal" value=""></label>
       <label>Semanas com falta (perde DSR) <input name="faltas_semanas" inputmode="numeric" value=""></label>
       <label>Atrasos (hh:mm) <input name="atrasos" value="" placeholder="00:00"></label>
       <label>Comissões (R$) <input name="comissao" inputmode="decimal" value=""></label>
-      <label>Adiantamento do mês (R$) <input name="adiantamento" inputmode="decimal" value="" placeholder="usa o valor fixo"></label>
+      
+      
+      
+      <label>Gratificação do mês (R$) <input name="gratificacao_mes" inputmode="decimal" value=""></label>
+      <label>Empréstimo consignado (R$) <input name="emprestimo" inputmode="decimal" value=""></label>
+      <label>Adiantamento do mês (R$) <input name="adiantamento" inputmode="decimal" value="" placeholder="em branco: fixo + vales"></label>
       <label>Extra 60% (hh:mm) <input name="he60" placeholder="do ponto: 10:00" value=""></label>
       <label>Extra 80% (hh:mm) <input name="he80" placeholder="do ponto: 01:12" value=""></label>
       <label>Extra 100% (hh:mm) <input name="he100" placeholder="do ponto: 00:00" value=""></label>
       <label>Noturno, horas reais (hh:mm) <input name="noturno" placeholder="do ponto: 00:00" value=""></label>
     </div>
+    <p class="fraco">Vales lançados para esta folha: 1, somando 800,00. <a href="vales__empresa_1_competencia_2026_11.html">Lançar ou ver vales</a></p>
     <h3>Outras verbas</h3>
     
     
@@ -383,9 +398,10 @@ details.bloco[open] summary{margin-bottom:6px}
 
 <details class="bloco">
   <summary>Dados fixos do funcionário para a folha</summary>
+  <p class="fraco">Insalubridade, periculosidade, gratificação e outras verbas fixas também podem ser cadastradas em <a href="funcionarios_1.html">Funcionários &gt; Adicionais e verbas fixas</a>.</p>
   <p class="fraco">Valem a partir de 11/2026 até nova alteração.</p>
   <form method="post" action="/folha/1/2026-11/vinculo/1/parametros">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <div class="campos">
       <label>Dependentes para IR <input name="dependentes_ir" inputmode="numeric" value="2"></label>
       <label>Filhos para salário-família <input name="dependentes_sf" inputmode="numeric" value="0"></label>
@@ -406,7 +422,7 @@ details.bloco[open] summary{margin-bottom:6px}
 
 <details class="bloco">
   <summary>Como o sistema calculou</summary>
-  <ul class="memoria"><li>Insalubridade = 20.00% de 1.621,00 (salário mínimo).</li><li>Valor da hora = (2.631,25 salário + 300,00 gratificação + 324,20 insalubridade + 0,00 periculosidade) / 220 = 14.797500.</li><li>Hora extra 60%: 10.00 h x 14.797500 x 1.60 = 236,76.</li><li>Hora extra 80%: 1.20 h x 14.797500 x 1.80 = 31,96.</li><li>DSR = 268,72 / 23 dias úteis x 7 domingos e feriados = 81,78.</li><li>INSS sobre 3.605,95 (progressivo por faixa) = 321,30.</li><li>Base IRRF = 3.605,95 - 700,48 (INSS + 2 dependente(s)) = 2.905,47; tabela 41,66; redução Lei 15.270/2025 41,66; IRRF 0,00.</li><li>FGTS = 3.605,95 x 8% = 288,48 (depositado pela empresa, não desconta do funcionário).</li></ul>
+  <ul class="memoria"><li>Insalubridade = 20.00% de 1.621,00 (salário mínimo).</li><li>Valor da hora = (2.631,25 salário + 300,00 gratificação + 324,20 insalubridade + 0,00 periculosidade) / 220 = 14.797500.</li><li>Hora extra 60%: 10.00 h x 14.797500 x 1.60 = 236,76.</li><li>Hora extra 80%: 1.12 h x 14.797500 x 1.80 = 29,83.</li><li>DSR = 266,59 / 23 dias úteis x 7 domingos e feriados = 81,14.</li><li>INSS sobre 3.603,18 (progressivo por faixa) = 320,97.</li><li>Base IRRF = 3.603,18 - 700,15 (INSS + 2 dependente(s)) = 2.903,03; tabela 41,29; redução Lei 15.270/2025 41,29; IRRF 0,00.</li><li>Adiantamento: fixo 800,00 + 1 vale(s) do mês 800,00 = 1.600,00.</li><li>FGTS = 3.603,18 x 8% = 288,25 (depositado pela empresa, não desconta do funcionário).</li></ul>
   <p class="fraco">Tabelas de 2026-01: Salario minimo R$ 1.621,00 (Decreto do salario minimo 2026); INSS e salario-familia: Portaria Interministerial MPS/MF n. 13, de 09/01/2026 (DOU 12/01/2026); IRRF: tabela progressiva mensal (Lei 9.250/1995, art. 3o) e reducao da Lei 15.270/2025 (art. 3o-A da Lei 9.250/1995).</p>
 </details>
 

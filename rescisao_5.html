@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -138,13 +139,13 @@ document.addEventListener('click', function (e) {
 <section class="nao-imprimir">
   <h2>Dados da rescisão</h2>
   <form method="post" action="/rescisao/5/calcular">
-    <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
     <label>Tipo
       <select name="tipo"><option value="SEM_JUSTA_CAUSA" selected="">Dispensa sem justa causa</option><option value="PEDIDO">Pedido de demissão</option><option value="JUSTA_CAUSA">Dispensa por justa causa</option><option value="ACORDO">Acordo entre as partes (CLT art. 484-A)</option><option value="FIM_EXPERIENCIA">Término do contrato de experiência</option><option value="ANTECIPADA_EMPREGADOR">Rescisão antecipada do contrato a prazo pelo empregador (art. 479)</option><option value="ANTECIPADA_EMPREGADO">Rescisão antecipada do contrato a prazo pelo empregado (art. 480)</option></select></label>
     <label>Aviso prévio
       <select name="aviso"><option value="INDENIZADO" selected="">Indenizado</option><option value="TRABALHADO">Trabalhado</option><option value="DISPENSADO">Dispensado do cumprimento (nova contratação, CCT cl. 17ª)</option><option value="DESCONTADO">Não cumprido pelo empregado (desconto)</option></select></label>
     <div class="campos">
-      <label>Último dia trabalhado <input type="date" name="desligamento" value="2026-12-08" required=""></label>
+      <label>Último dia trabalhado <input type="date" name="desligamento" value="2026-12-09" required=""></label>
       <label>Data do aviso <input type="date" name="data_aviso" value=""></label>
       <label>Fim previsto do contrato a prazo <input type="date" name="fim_contrato" value=""></label>
       <label>Saldo do FGTS para fins rescisórios (R$) <input name="saldo_fgts" inputmode="decimal" value=""></label>
@@ -153,7 +154,7 @@ document.addEventListener('click', function (e) {
     </div>
     <h3>Estabilidades (marque se houver)</h3>
     <label><input type="checkbox" name="est_gestante" value="1"> empregada gestante: estabilidade até 5 meses após o parto (CCT cl. 19ª)</label><label><input type="checkbox" name="est_acidente" value="1"> acidente de trabalho: estabilidade de 12 meses após o auxílio (CCT cl. 21ª)</label><label><input type="checkbox" name="est_doenca" value="1"> retorno de auxílio-doença: estabilidade igual ao afastamento, até 90 dias (CCT cl. 22ª)</label><label><input type="checkbox" name="est_aposentadoria" value="1"> 10 anos ou mais e a 1 ano da aposentadoria (CCT cl. 26ª)</label><label><input type="checkbox" name="est_militar" value="1"> serviço militar: até 30 dias após a baixa (CCT cl. 20ª)</label><label><input type="checkbox" name="est_cipa" value="1"> membro da CIPA ou dirigente sindical</label>
-    <button type="submit">Calcular rescisão</button>
+    <button type="submit">Calcular rescisão</button> <small class="fraco">Calcule de novo depois de alterar o cadastro.</small>
   </form>
   <p class="fraco">Horas extras e noturno do mês de saída vêm do ponto, como na folha. Férias vencidas vêm dos períodos aquisitivos (tela Férias).</p>
 </section>

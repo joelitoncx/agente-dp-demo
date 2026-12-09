@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -130,6 +131,9 @@ document.addEventListener('click', function (e) {
 
 <p><a href="apuracao_lote__lote_id_1.html">Voltar ao lote</a></p>
 <h1>Domingos e feriados, lote 1</h1>
+
+<p class="nao-imprimir calcular"><a class="botao" href="apuracao_lote_1_domingos.html">Calcular</a>
+  <small class="fraco">Refaz o cálculo com o cadastro, o ponto e os lançamentos atuais. Use depois de alterar um cadastro.</small></p>
 <p>Supermercado Bom Preço Ltda, 01/11/2026 a 30/11/2026, margem 10 min.
    <strong>Preliminar</strong>: conferir com o profissional de DP.</p>
 <p><small>Limites (CCT cl. 35ª): domingo, saída até 13:00. Feriado, das 07:00 às 15:00, horas a 100%.
@@ -138,10 +142,10 @@ document.addEventListener('click', function (e) {
 <h2>Domingos trabalhados por funcionário</h2>
 
 <table border="1" cellpadding="4" style="border-collapse:collapse">
-  <tbody><tr><th>Matrícula</th><th>Domingos</th><th>Datas</th><th></th></tr>
+  <tbody><tr><th>Matrícula</th><th>Nome</th><th>Domingos</th><th>Datas</th><th></th></tr>
   
   <tr>
-    <td>105</td><td>2</td>
+    <td>105</td><td>Patrícia Gomes Alves</td><td>2</td>
     <td>08/11, 22/11</td>
     <td><a href="apuracao_lote_1_vinculo_5.html">ver dias</a></td>
   </tr>
@@ -164,10 +168,10 @@ document.addEventListener('click', function (e) {
 
 <p>1 pessoa(s).</p>
 <table border="1" cellpadding="4" style="border-collapse:collapse">
-  <tbody><tr><th>Matrícula</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
+  <tbody><tr><th>Matrícula</th><th>Nome</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
   
   <tr>
-    <td>105</td><td>07:00</td><td>13:05</td>
+    <td>105</td><td>Patrícia Gomes Alves</td><td>07:00</td><td>13:05</td>
     <td>06:05</td>
     <td>00:00</td><td>00:00</td><td>00:00</td>
     <td><div><strong>ATENCAO</strong>: Saída às 13:05, limite 13:00 (5 min, dentro da margem escolhida de 10 min). R15.</div><div><strong>TOLERANCIA</strong>: 2 marcações para 4 previstas. Tolerância de 5 min por marcação não aplicada: conta toda a diferença do dia (R10).</div></td>
@@ -186,10 +190,10 @@ document.addEventListener('click', function (e) {
 
 <p>1 pessoa(s).</p>
 <table border="1" cellpadding="4" style="border-collapse:collapse">
-  <tbody><tr><th>Matrícula</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
+  <tbody><tr><th>Matrícula</th><th>Nome</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
   
   <tr>
-    <td>105</td><td>07:00</td><td>13:05</td>
+    <td>105</td><td>Patrícia Gomes Alves</td><td>07:00</td><td>13:05</td>
     <td>06:05</td>
     <td>00:00</td><td>00:00</td><td>06:05</td>
     <td><div><strong>FERIADO</strong>: Dia Nacional de Zumbi e da Consciência Negra: horas trabalhadas com 100% (CCT cl. 35a, b).</div></td>
@@ -204,10 +208,10 @@ document.addEventListener('click', function (e) {
 
 <p>1 pessoa(s).</p>
 <table border="1" cellpadding="4" style="border-collapse:collapse">
-  <tbody><tr><th>Matrícula</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
+  <tbody><tr><th>Matrícula</th><th>Nome</th><th>1ª entrada</th><th>Última saída</th><th>Trabalhado</th><th>Ext 60%</th><th>Ext 80%</th><th>Ext 100%</th><th>Alertas</th><th></th></tr>
   
   <tr>
-    <td>105</td><td>07:00</td><td>13:05</td>
+    <td>105</td><td>Patrícia Gomes Alves</td><td>07:00</td><td>13:05</td>
     <td>06:05</td>
     <td>00:00</td><td>00:00</td><td>00:00</td>
     <td><div><strong>ATENCAO</strong>: Saída às 13:05, limite 13:00 (5 min, dentro da margem escolhida de 10 min). R15.</div><div><strong>TOLERANCIA</strong>: 2 marcações para 4 previstas. Tolerância de 5 min por marcação não aplicada: conta toda a diferença do dia (R10).</div></td>

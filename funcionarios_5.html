@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -136,7 +137,7 @@ document.addEventListener('click', function (e) {
     ***.024.591-**
       
       <form method="post" action="/funcionarios/5/cpf" style="display:inline">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <button type="submit">Mostrar CPF (fica registrado)</button>
       </form>
       
@@ -160,6 +161,76 @@ document.addEventListener('click', function (e) {
       <td>2.400,00</td><td>Salário contratual</td></tr>
   
 </tbody></table>
+
+
+<style>
+.adic .campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 18px}
+.adic .campos label{max-width:none}
+.adic details{background:#fff;border:1px solid var(--linha);padding:10px 16px;margin-top:12px}
+.adic summary{font-weight:600;cursor:pointer}
+.adic form.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0}
+.adic form.inline label{margin:0}
+</style>
+<section class="adic" id="adicionais">
+<h2>Adicionais e verbas fixas</h2>
+<p class="fraco">O que estiver marcado aqui o holerite do contador <strong>sempre</strong> deve trazer. Na conferência, a falta aparece como “verba obrigatória ausente”.</p>
+
+<table>
+  <tbody><tr><th>Insalubridade</th><td>Não tem</td></tr>
+  <tr><th>Periculosidade</th><td>Não tem</td></tr>
+  
+  
+  <tr><th>Adicional de caixa</th><td>Não (cargo não é de caixa)</td></tr>
+  <tr><th>Gratificação fixa</th><td>Não tem</td></tr>
+  <tr><th>Cargo de confiança</th><td>Não</td></tr>
+  <tr><th>Vale desde</th><td>07/2026</td></tr>
+  
+</tbody></table>
+
+<details open="">
+  <summary>Marcar os adicionais que esta pessoa recebe</summary>
+  <p class="fraco">Marque o que ela <strong>recebe de fato</strong>, mesmo que o cargo dê direito a outro adicional (ex.: operador de caixa que não recebe o adicional: escolha "Não tem direito"). A folha calcula e a conferência cobra do contador exatamente o que estiver marcado aqui. Vale a partir do mês escolhido até nova alteração; dependentes, VT e adiantamento continuam como estão.</p>
+  <form method="post" action="/funcionarios/5/adicionais">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+    <div class="campos">
+      <label>Insalubridade
+        <select name="insalubridade_pct"><option value="0" selected="">Não tem</option><option value="10">10% do salário mínimo</option><option value="20">20% do salário mínimo</option><option value="40">40% do salário mínimo</option></select></label>
+      <label>Gratificação fixa (R$) <input name="gratificacao" inputmode="decimal" value=""></label>
+      <label>A partir de <input type="month" name="a_partir" value="2026-11" required=""></label>
+      <label><input type="checkbox" name="periculosidade" value="1"> Periculosidade (30%)</label>
+      <label>Adicional de caixa (10%)
+        <select name="quebra_caixa">
+          <option value="auto" selected="">Pelo cargo (cargo não é de caixa: não tem)</option>
+          <option value="sim">Sim, tem direito</option>
+          <option value="nao">Não tem direito</option>
+        </select></label>
+      <label><input type="checkbox" name="cargo_confianca" value="1"> Cargo de confiança (gratificação mínima de 40%)</label>
+    </div>
+    <label>Motivo (obrigatório) <input name="motivo" minlength="5" maxlength="500" required="" placeholder="Ex.: trabalha na padaria, insalubridade grau médio"></label>
+    <button type="submit">Salvar adicionais</button>
+  </form>
+</details>
+
+<details>
+  <summary>Incluir outra verba fixa</summary>
+  
+  <p class="fraco">Ex.: adicional de caixa, gratificação de função. Sem valor: o sistema não calcula, só exige que a verba venha no holerite. Com valor: entra no cálculo (proporcional aos dias do mês).</p>
+  <form method="post" action="/funcionarios/5/verbas-fixas">
+    <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+    <div class="campos">
+      <label>Descrição <input name="descricao" minlength="2" maxlength="60" required=""></label>
+      <label>Valor mensal (R$) <input name="valor" inputmode="decimal" placeholder="em branco = varia"></label>
+      <label>Código no holerite do contador <input name="codigo_contador" maxlength="10" placeholder="opcional, ex.: 20075"></label>
+      <label>A partir de <input type="month" name="a_partir" value="2026-11" required=""></label>
+      <label><input type="checkbox" name="incide" value="1" checked=""> Entra nas bases de INSS, FGTS e IRRF</label>
+    </div>
+    <label>Motivo (obrigatório) <input name="motivo" minlength="5" maxlength="500" required=""></label>
+    <button type="submit">Incluir verba fixa</button>
+  </form>
+  
+</details>
+</section>
+
 
 <h2>Alterações contratuais</h2>
 <p>Nenhuma alteração registrada.</p>

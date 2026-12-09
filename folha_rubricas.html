@@ -118,10 +118,11 @@ document.addEventListener('click', function (e) {
     <a href="empresas.html" class="">Cadastros</a>
   </nav>
   <div class="usuario-topo">
-    <a href="minha-senha.html" title="Trocar minha senha" style="color:inherit">Ana Demonstração</a>
+    <span>Ana Demonstração</span>
+    <a href="minha-senha.html" style="color:inherit">Trocar senha</a>
     <a href="usuarios.html" style="color:inherit">Usuários</a>
     
-    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc"><button type="submit">Sair</button></form>
+    <form method="post" action="/sair"><input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc"><button type="submit">Sair</button></form>
     
   </div>
 </div></header>
@@ -141,12 +142,12 @@ document.addEventListener('click', function (e) {
     <td>10001</td><td>SALARIO EMPREGADO</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10001">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10001">
             <option value="">Escolha</option>
-            <option value="SALARIO" selected="">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO" selected="">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -159,12 +160,12 @@ document.addEventListener('click', function (e) {
     <td>10011</td><td>GRATIFICACAO</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10011">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10011">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO" selected="">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO" selected="">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -177,12 +178,12 @@ document.addEventListener('click', function (e) {
     <td>10016</td><td>INSALUBRIDADE</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10016">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10016">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE" selected="">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE" selected="">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -195,12 +196,12 @@ document.addEventListener('click', function (e) {
     <td>10066</td><td>D.S.R. (SOBRE HORAS EXTRAS)</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10066">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10066">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE" selected="">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE" selected="">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -213,12 +214,12 @@ document.addEventListener('click', function (e) {
     <td>10070</td><td>HORA EXTRA ( 60%)</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10070">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10070">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60" selected="">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60" selected="">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -231,12 +232,12 @@ document.addEventListener('click', function (e) {
     <td>10080</td><td>HORA EXTRA 100%</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="10080">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 10080">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100" selected="">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100" selected="">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">descrição</span>
@@ -246,15 +247,33 @@ document.addEventListener('click', function (e) {
   </tr>
   
   <tr>
+    <td>10141</td><td>LICENCA MEDICA</td><td>Provento</td>
+    <td colspan="2">
+      <form method="post" action="/folha/rubricas" class="linha-form">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+        <input type="hidden" name="codigo_contador" value="10141">
+        <label style="min-width:220px">
+          <select name="codigo_interno" aria-label="Verba para o código 10141">
+            <option value="">Escolha</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA" selected="">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
+            <option value="IGNORAR">Não conferir esta rubrica</option>
+          </select></label>
+        <span class="selo nada">padrão</span>
+        <button type="submit" class="leve">Salvar</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
     <td>19998</td><td>INSS</td><td>Desconto</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="19998">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 19998">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS" selected="">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS" selected="">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -267,12 +286,12 @@ document.addEventListener('click', function (e) {
     <td>20030</td><td>FALTAS</td><td>Desconto</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="20030">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 20030">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS" selected="">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS" selected="">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">descrição</span>
@@ -285,12 +304,12 @@ document.addEventListener('click', function (e) {
     <td>20031</td><td>DSR S/ FALTAS</td><td>Desconto</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="20031">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 20031">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS" selected="">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS" selected="">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">descrição</span>
@@ -300,15 +319,33 @@ document.addEventListener('click', function (e) {
   </tr>
   
   <tr>
+    <td>20075</td><td>QUEBRA DE CAIXA</td><td>Provento</td>
+    <td colspan="2">
+      <form method="post" action="/folha/rubricas" class="linha-form">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
+        <input type="hidden" name="codigo_contador" value="20075">
+        <label style="min-width:220px">
+          <select name="codigo_interno" aria-label="Verba para o código 20075">
+            <option value="">Escolha</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA" selected="">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
+            <option value="IGNORAR">Não conferir esta rubrica</option>
+          </select></label>
+        <span class="selo nada">padrão</span>
+        <button type="submit" class="leve">Salvar</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
     <td>20076</td><td>HORA EXTRA A 80%</td><td>Provento</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="20076">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 20076">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80" selected="">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80" selected="">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -321,12 +358,12 @@ document.addEventListener('click', function (e) {
     <td>20102</td><td>DESCONTO DE ADIANTAMENTOS (VALES)</td><td>Desconto</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="20102">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 20102">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO" selected="">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT">Vale-transporte</option><option value="ADIANTAMENTO" selected="">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">padrão</span>
@@ -339,12 +376,12 @@ document.addEventListener('click', function (e) {
     <td>20110</td><td>VALE TRANSPORTE</td><td>Desconto</td>
     <td colspan="2">
       <form method="post" action="/folha/rubricas" class="linha-form">
-        <input type="hidden" name="csrf" data-x="AHiroSzWM5SM7_MRsS8HyE2S0FnZIYmNWaHvjlMuqOc">
+        <input type="hidden" name="csrf" data-x="hvqkq8SNcL0kohWQpwYWqXzMWU-ElWzciqFY3bJBJuc">
         <input type="hidden" name="codigo_contador" value="20110">
         <label style="min-width:220px">
           <select name="codigo_interno" aria-label="Verba para o código 20110">
             <option value="">Escolha</option>
-            <option value="SALARIO">Salário</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT" selected="">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option>
+            <option value="SALARIO">Salário</option><option value="LICENCA_MEDICA">Licença médica (atestado)</option><option value="GRATIFICACAO">Gratificação</option><option value="INSALUBRIDADE">Insalubridade</option><option value="PERICULOSIDADE">Periculosidade</option><option value="QUEBRA_CAIXA">Adicional de caixa</option><option value="HE60">Hora extra 60%</option><option value="HE80">Hora extra 80%</option><option value="HE100">Hora extra 100%</option><option value="NOTURNO">Adicional noturno</option><option value="DSR_HE">DSR sobre extras/noturno</option><option value="COMISSAO">Comissões</option><option value="DSR_COMISSAO">DSR sobre comissões</option><option value="SAL_FAMILIA">Salário-família</option><option value="FALTAS">Faltas</option><option value="DSR_FALTAS">DSR perdido</option><option value="ATRASOS">Atrasos</option><option value="INSS">INSS</option><option value="IRRF">IRRF</option><option value="VT" selected="">Vale-transporte</option><option value="ADIANTAMENTO">Adiantamento (vales)</option><option value="EMPRESTIMO">Empréstimo consignado</option><option value="EMPRESTIMO_PROV">Provisão de empréstimo (eConsignado)</option><option value="DEV_INSS">Devolução de INSS</option><option value="LIQ_NEGATIVO">Líquido negativo</option>
             <option value="IGNORAR">Não conferir esta rubrica</option>
           </select></label>
         <span class="selo nada">descrição</span>
